@@ -1,6 +1,5 @@
 import { CHAKRA_STATUS, chakraById, chakraShort } from '../data'
 import { useStore } from '../store'
-import { useEffect, useState } from 'react'
 import { pick } from '../lib/select'
 import { GROUP_COLOR, LABEL_IDS, labelEls } from '../three/Chakras'
 
@@ -8,10 +7,8 @@ import { GROUP_COLOR, LABEL_IDS, labelEls } from '../three/Chakras'
 export function ChakraLabels() {
   const show = useStore((s) => s.layers.chakras && s.layers.labels && s.mode === 'atlas' && s.loaded && (!s.selection || s.selection.kind === 'chakra'))
   const sel = useStore((s) => (s.selection?.kind === 'chakra' ? s.selection.id : null))
-  const [narrow, setNarrow] = useState(() => window.innerWidth <= 400)
-  useEffect(() => { const on = () => setNarrow(window.innerWidth <= 400); window.addEventListener('resize', on); return () => window.removeEventListener('resize', on) }, [])
   if (!show) return null
-  const ids = narrow ? LABEL_IDS.filter((id) => id === sel) : LABEL_IDS
+  const ids = LABEL_IDS
   return (
     <div className="ck-layer" aria-label="脈輪標籤">
       {ids.map((id) => {

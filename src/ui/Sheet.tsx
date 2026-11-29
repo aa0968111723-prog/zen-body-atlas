@@ -67,9 +67,9 @@ export function Sheet() {
   const onScroll = (e: React.UIEvent<HTMLDivElement>) => { void e }
   const title = sel ? selTitle() : ''
   return (
-    <aside ref={ref} className={'sheet s-' + state + (mobile ? ' mobile' : ' drawer')} style={dy ? { transform: `translateY(${Math.max(-200, dy)}px)`, transition: 'none' } : undefined} data-testid="sheet" aria-label="資訊面板">
+    <aside ref={ref} className={'sheet s-' + state + (mobile ? ' mobile' : ' drawer') + (state !== 'closed' ? ' open' : '')} style={dy ? { transform: `translateY(${Math.max(-200, dy)}px)`, transition: 'none' } : undefined} data-testid="panel" aria-label="資訊面板">
       {mobile && (
-        <button className="grab" aria-expanded={state !== 'closed'} aria-label={state === 'closed' ? '展開面板' : state === 'half' ? '全開面板' : '收合面板'}
+        <button className="grab sheet-handle" aria-expanded={state !== 'closed'} aria-label={state === 'closed' ? '展開面板' : state === 'half' ? '全開面板' : '收合面板'}
           onPointerDown={down} onPointerMove={move} onPointerUp={up} data-testid="sheet-grab">
           <i />{state === 'closed' && <span className="peek">{title || (mode === 'meditate' ? '禪定設定' : mode === 'anim' ? '醫學動畫' : '圖層・清單')}</span>}
         </button>

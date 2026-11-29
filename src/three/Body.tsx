@@ -12,7 +12,7 @@ import { breathState, heartState, physioTime } from '../lib/physio'
 /** legacy export (micro scene tints its organ copies with these) */
 export const ORGAN_TINT: Record<string, string> = new Proxy({}, { get: (_t, k: string) => tissueFor(k).c }) as Record<string, string>
 
-interface Entry { mesh: THREE.Mesh; mat: THREE.MeshPhysicalMaterial; key: string; layer: LayerKey; base: THREE.Color; c: THREE.Vector3; anim: 'heart' | 'lung' | 'diaphragm' | null }
+interface Entry { mesh: THREE.Mesh; mat: THREE.MeshPhysicalMaterial; key: string; layer: LayerKey; base: THREE.Color; c: THREE.Vector3; p0: THREE.Vector3; s0: THREE.Vector3; anim: 'heart' | 'lung' | 'diaphragm' | null }
 const ALL_LAYERS: MeshLayer[] = ['core', 'spine', 'neuro', 'vessels', 'repro', 'skeleton']
 
 function layerOf(key: string, file: MeshLayer): LayerKey {
@@ -70,7 +70,7 @@ function LayerMeshes({ sex, file, enabled }: { sex: Sex; file: MeshLayer; enable
       const c = new THREE.Vector3()
       m.geometry.boundingBox?.getCenter(c)
       const anim = key === 'heart' ? 'heart' : key.endsWith('_lung') ? 'lung' : key === 'diaphragm' ? 'diaphragm' : null
-      list.push({ mesh: m, mat, key, layer: layerOf(key, file), base, c, anim })
+      list.push({ mesh: m, mat, key, layer: layerOf(key, file), base, c, p0: m.position.clone(), s0: m.scale.clone(), anim })
     })
     entries.current = list
     return r
@@ -126,8 +126,9 @@ function LayerMeshes({ sex, file, enabled }: { sex: Sex; file: MeshLayer; enable
       if (heartOn && e.anim === 'heart') s = 0.955 + 0.045 * vol
       if (lungOn && e.anim === 'lung') s = 1 + 0.03 * breath
       if (lungOn && e.anim === 'diaphragm') dy = -0.012 * breath
-      e.mesh.scale.setScalar(s)
-      e.mesh.position.copy(e.c).multiplyScalar(1 - s)
+      // keep the quantization node transform (KHR_mesh_quantization): scale about the mesh centre
+      e.mesh.scale.copy(e.s0).multiplyScalar(s)
+      e.mesh.position.copy(e.c).multiply(e.s0).multiplyScalar(1 - s).add(e.p0)
       e.mesh.position.y += dy
     }
   })
@@ -156,11 +157,15 @@ export function Body() {
   const layers = useStore((s) => s.layers)
   const mode = useStore((s) => s.mode)
   const sel = useStore((s) => s.selection)
-  const want = (f: MeshLayer) => f === 'core' || layers[f as LayerKey] || (f === 'neuro' && (sel?.kind === 'chakra' || mode === 'meditate' || mode === 'anim')) || (f === 'vessels' && mode === 'anim') || (f === 'spine' && sel?.kind === 'part' && /^(vert_|disc_|sacrum|coccyx)/.test(sel.id))
+  const want = (f: MeshLayer) => f === 'core' || layers[f as LayerKey] || (f === 'neuro' && (sel?.kind === 'chakra' || mode === 'meditate' || mode === 'anim')) || (f === 'vessels' && mode === 'anim') || false
   useEffect(() => {
+    // selecting a structure that lives in an optional layer file switches that layer on
+    if (!sel || (sel.kind !== 'part' && sel.kind !== 'organ')) return
     const st = useStore.getState()
-    if (sel?.kind === 'part' && /^(vert_|disc_|sacrum|coccyx)/.test(sel.id) && !st.layers.spine) st.setLayer('spine', true)
-    if (sel?.kind === 'part' && /^(cord_|pineal|pituitary|hypothalamus|third_ventricle|lateral_|fourth_|cerebral_|spinal_cord)/.test(sel.id) && !st.layers.neuro) st.setLayer('neuro', true)
+    const key = sel.kind === 'organ' ? organById.get(sel.id)?.mesh : sel.id
+    const g = useGeoStore.getState()[st.sex]
+    if (!key || !g) return
+    for (const f of ['spine', 'neuro', 'vessels', 'repro', 'skeleton'] as const) if (g.layers[f]?.includes(key) && !st.layers[f]) st.setLayer(f, true)
   }, [sel])
   if (mode === 'micro') return null
   return (

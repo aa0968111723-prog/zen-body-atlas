@@ -6,6 +6,7 @@ const gl = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
 
 export default defineConfig({
   testDir: 'tests',
+  outputDir: 'test-results/pw',
   timeout: 120_000,
   expect: { timeout: 30_000 },
   workers: 2,

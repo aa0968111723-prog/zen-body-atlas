@@ -14,10 +14,11 @@ export const GROUP_COLOR: Record<string, string> = { 地: '#c2410c', 人: '#be18
 export const LABEL_IDS = ['wushi', 'wuming', 'mingse', 'ruyi', 'mingxin', 'fayan', 'zhihui', 'chanxin'] as const
 /** label offsets (m, body frame) – spread the crowded head trio vertically */
 const LABEL_OFFSET: Record<string, V3> = {
-  chanxin: [0.2, 0.1, 0.02], zhihui: [0.2, 0.045, 0.02], fayan: [0.2, -0.01, 0.02],
+  chanxin: [0.2, 0.12, 0.02], zhihui: [0.2, 0.03, 0.02], fayan: [-0.21, -0.01, 0.02],
   mingxin: [-0.24, 0.03, 0.04], ruyi: [0.25, 0.0, 0.02], mingse: [-0.25, 0.0, 0.04], wuming: [0.25, -0.03, -0.03], wushi: [-0.23, -0.06, 0.0],
 }
 export const labelEls = new Map<string, HTMLElement>()
+const leaderObjs = new Map<string, THREE.Object3D>()
 
 export function chakraAnchor(g: BodyGeo, id: string): V3 | null {
   const a = g.chakras[id]
@@ -100,7 +101,7 @@ function LabelLeaders({ g }: { g: BodyGeo }) {
         if (!a || !at) return null
         const c = GROUP_COLOR[chakraById.get(id)?.group ?? '地']
         const elbow: V3 = [at[0] - Math.sign(at[0] - a[0]) * 0.035, at[1], at[2]]
-        return <Line key={id} points={[a, elbow, at]} color={c} lineWidth={1} transparent opacity={sel === id ? 0.95 : 0.45} depthTest={false} renderOrder={19} />
+        return <Line key={id} ref={(o) => { if (o) leaderObjs.set(id, o as unknown as THREE.Object3D); else leaderObjs.delete(id) }} points={[a, elbow, at]} color={c} lineWidth={1} transparent opacity={sel === id ? 0.95 : 0.45} depthTest={false} renderOrder={19} />
       })}
     </>
   )
@@ -110,14 +111,28 @@ const _v = new THREE.Vector3()
 function LabelProjector({ g }: { g: BodyGeo }) {
   const pts = useMemo(() => Object.fromEntries(LABEL_IDS.map((id) => [id, labelPos(g, id)])), [g])
   useFrame(({ camera, size }) => {
-    for (const id of LABEL_IDS) {
+    // project, then greedy de-overlap: the selected label wins, then anatomical order; hidden labels also hide their leader
+    const sel = useStore.getState().selection
+    const selId = sel?.kind === 'chakra' ? sel.id : null
+    const order = [...LABEL_IDS].sort((a, b) => (a === selId ? -1 : b === selId ? 1 : 0))
+    const placed: { x0: number; y0: number; x1: number; y1: number }[] = []
+    for (const id of order) {
       const el = labelEls.get(id)
       const p = pts[id]
-      if (!el || !p) continue
+      const leader = leaderObjs.get(id)
+      if (!el || !p) { if (leader) leader.visible = false; continue }
       _v.set(p[0], p[1], p[2]).project(camera)
-      const vis = _v.z < 1 && Math.abs(_v.x) < 1.25 && Math.abs(_v.y) < 1.25
+      const x = (_v.x * 0.5 + 0.5) * size.width, y = (-_v.y * 0.5 + 0.5) * size.height
+      let vis = _v.z < 1 && Math.abs(_v.x) < 1.25 && Math.abs(_v.y) < 1.25
+      const w = el.offsetWidth || 60, h = el.offsetHeight || 26
+      const r = { x0: x - w / 2 - 2, y0: y - h / 2 - 2, x1: x + w / 2 + 2, y1: y + h / 2 + 2 }
+      if (vis && (r.x0 < 0 || r.x1 > size.width)) vis = false
+      if (vis && placed.some((q) => r.x0 < q.x1 && r.x1 > q.x0 && r.y0 < q.y1 && r.y1 > q.y0)) vis = false
+      if (vis) placed.push(r)
       el.style.visibility = vis ? 'visible' : 'hidden'
-      el.style.transform = `translate(${((_v.x * 0.5 + 0.5) * size.width).toFixed(1)}px, ${((-_v.y * 0.5 + 0.5) * size.height).toFixed(1)}px) translate(-50%, -50%)`
+      el.dataset.hidden = vis ? '' : 'overlap'
+      if (leader) leader.visible = vis
+      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`
     }
   })
   return null

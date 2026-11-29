@@ -169,7 +169,7 @@ export function MeditationFocus() {
           {s.medRunning
             ? <button onClick={() => s.setMed({ medRunning: false })} data-testid="med-pause"><Pause size={18} />暫停</button>
             : <button className="pri" onClick={() => s.setMed({ medRunning: true, medChrome: false })} data-testid="med-resume"><Play size={18} />繼續</button>}
-          <button className="hold" onPointerDown={startHold} onPointerUp={stopHold} onPointerLeave={stopHold} style={{ ['--k' as string]: hold }} data-testid="med-end"><Square size={16} />按住結束</button>
+          <button className="hold" onPointerDown={startHold} onPointerUp={stopHold} onPointerLeave={stopHold} style={{ ['--k' as string]: hold }} data-testid="med-stop"><Square size={16} />按住結束</button>
           <button onClick={() => s.setMed({ medChrome: false })}>隱藏</button>
           {hint && <p className="hint" role="status">請按住 0.6 秒結束</p>}
         </div>

@@ -29,7 +29,7 @@ export function ListPanel() {
   return (
     <div className="lists">
       <div className="seg" role="tablist" aria-label="清單">
-        {SEG.map((s) => <button key={s.id} role="tab" aria-selected={tab === s.id} className={tab === s.id ? 'on' : ''} onClick={() => setTab(s.id)} data-testid={'list-' + s.id}>{s.label}</button>)}
+        {SEG.map((s) => <button key={s.id} role="tab" aria-selected={tab === s.id} className={tab === s.id ? 'on' : ''} onClick={() => setTab(s.id)} data-testid={'list-tab-' + s.id}>{s.label}</button>)}
       </div>
       <div className="list-scroll" ref={box}>
         {tab === 'chakra' && (
@@ -39,7 +39,7 @@ export function ListPanel() {
               if (!c) return null
               const st = CHAKRA_STATUS[id]
               return (
-                <li key={id}><button className={'row' + (sel?.kind === 'chakra' && sel.id === id ? ' on' : '')} onClick={() => pick('chakra', id)} data-testid={'chakra-row-' + id}>
+                <li key={id}><button className={'row' + (sel?.kind === 'chakra' && sel.id === id ? ' on' : '')} onClick={() => pick('chakra', id)} data-testid={'chakra-' + id}>
                   <i className={'cdot ' + st} style={{ ['--c' as string]: GROUP_COLOR[c.group] }} /><b>{chakraShort(c)}</b><span className="mut">{c.group}</span><em className={'st ' + st}>{STATUS_LABEL[st]}</em>
                 </button></li>
               )
@@ -53,7 +53,7 @@ export function ListPanel() {
               {content.organs.filter((o) => o.group === grp).map((o) => {
                 const missing = !!(o.mesh && g && !g.parts[o.mesh])
                 return (
-                  <li key={o.id}><button className={'row' + (sel?.kind === 'organ' && sel.id === o.id ? ' on' : '')} onClick={() => pick('organ', o.id)} data-testid={'organ-row-' + o.id}>
+                  <li key={o.id}><button className={'row' + (sel?.kind === 'organ' && sel.id === o.id ? ' on' : '')} onClick={() => pick('organ', o.id)} data-testid={'organ-' + o.id}>
                     <b>{(o.mesh && cards.cards[o.mesh]?.zh) || o.name}</b><span className="mut">{o.en}</span>{missing && <em className="st unconfirmed">此模型無</em>}
                   </button></li>
                 )
@@ -82,7 +82,7 @@ export function ListPanel() {
             <h4 className="sub">{grp === 'twelve_regular' ? '十二正經' : '奇經八脈'}</h4>
             <ul className="rows">
               {content.meridians.filter((m) => m.group === grp).map((m) => (
-                <li key={m.id}><button className={'row' + (sel?.kind === 'meridian' && sel.id === m.id ? ' on' : '')} onClick={() => pick('meridian', m.id)} data-testid={'mer-row-' + m.id}>
+                <li key={m.id}><button className={'row' + (sel?.kind === 'meridian' && sel.id === m.id ? ' on' : '')} onClick={() => pick('meridian', m.id)} data-testid={'meridian-' + m.id}>
                   <i className="mdot" style={{ background: MERIDIAN_COLOR[m.id] }} /><b>{m.name}</b><span className="mut">{m.id}</span>
                 </button></li>
               ))}

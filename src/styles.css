@@ -28,7 +28,8 @@ h2, h3, h4 { margin: 0; line-height: 1.35; }
 /* ---------- top bar ---------- */
 .topbar { position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: calc(var(--top) + var(--st)); padding: var(--st) 12px 0; display: flex; align-items: center; gap: 10px; background: var(--surface); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
-.brand b { display: block; font-size: 16px; letter-spacing: 0.06em; white-space: nowrap; }
+.brand > div { min-width: 0; }
+.brand b { display: block; font-size: 16px; letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand small { display: block; font: 10.5px/1 var(--mono); letter-spacing: 0.18em; color: var(--mut); }
 .logo { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--pri); display: grid; place-items: center; flex: none; }
 .logo i { width: 10px; height: 10px; border-radius: 50%; background: var(--pri); }
@@ -346,7 +347,7 @@ select { min-height: 40px; border: 1px solid var(--line); border-radius: var(--r
 @media (max-width: 767px) {
   :root { --top: 100px; }
   .topbar { flex-wrap: wrap; align-content: flex-start; gap: 4px 6px; padding: var(--st) 8px 6px; }
-  .brand { height: 48px; flex: 1; }
+  .brand { height: 48px; flex: 1; min-width: 0; }
   .brand small { display: none; }
   .brand b { font-size: 15px; }
   .modes { order: 5; width: 100%; margin: 0; }

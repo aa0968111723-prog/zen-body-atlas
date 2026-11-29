@@ -58,7 +58,7 @@ S = {
  'appendix': ('Appendix vermiformis', 'Vermiform appendix', ['vermiform appendix', 'Appendix vermiformis'], 'core', '盲腸後內側；闌尾根部體表常取麥氏點（髂前上棘至臍連線外 1/3）。尖端位置變異大。', ['os-23-5', 'moore8']),
  'bladder': ('Vesica urinaria', 'Urinary bladder', ['urinary bladder', 'Vesica urinaria'], 'core', '空虛時位於骨盆內、恥骨聯合後方；充盈時可升入腹腔。', ['os-25-2', 'moore8']),
  'brain': ('Encephalon', 'Brain', ['brain', 'Encephalon'], 'core', '顱腔內。模型為整體腦表面；深部結構見神經圖層。', ['os-13-2']),
- 'thymus': ('Thymus', 'Thymus', ['thymus'], 'core', '前上縱隔、胸骨柄後方；兒童較大，成人逐漸退化為脂肪組織。', ['os-21-1', 'moore8']),
+ 'thymus': ('Thymus', 'Thymus', ['thymus'], 'core', '前上縱隔、胸骨柄後方；青春期後逐漸萎縮（胸腺退化，OpenStax 21.1）。', ['os-21-1', 'moore8']),
  'esophagus': ('Oesophagus', 'Oesophagus', ['esophagus', 'oesophagus', 'Oesophagus'], 'core', '起於 C6（環狀軟骨下緣）接咽，於 T10 穿過橫膈食道裂孔，約 T11 接賁門。', ['os-23-3', 'moore8']),
  'trachea': ('Trachea', 'Trachea', ['trachea'], 'core', '起於 C6（環狀軟骨下緣），於胸骨角平面（約 T4–T5）分成左右主支氣管（氣管隆嵴）。', ['os-22-1', 'moore8']),
  'prostate': ('Prostata', 'Prostate', ['prostate', 'prostate gland', 'Prostata'], 'core', '膀胱頸下方、恥骨聯合後方，環繞尿道前列腺部；後方鄰直腸。', ['os-27-1', 'moore8']),

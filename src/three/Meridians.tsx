@@ -93,7 +93,7 @@ function AcuPoints({ g }: { g: BodyGeo }) {
   const meta = (code: string) => acu.points.find((p) => p.code === code)
   return (
     <group name="acupoints">
-      <instancedMesh ref={ref} args={[geom, mat, Math.max(1, insts.length)]} onClick={click} renderOrder={0} frustumCulled={false} />
+      <instancedMesh name="acupoint-instances" ref={ref} args={[geom, mat, Math.max(1, insts.length)]} onClick={click} renderOrder={0} frustumCulled={false} />
       {merPts.map((i) => <Tag key={'mp' + i.code + i.side} position={i.p} className="pt-tag pt-label" text={i.code} />)}
       {selPt.map((i) => <Tag key={'sp' + i.side} position={i.p} className="pt-tag sel" text={`${i.code} ${meta(i.code)?.zh ?? ''}`} sub={i.side === 'M' ? undefined : i.side === 'L' ? '左' : '右'} dy={-18} />)}
     </group>
