@@ -1,5 +1,7 @@
 import contentJson from './generated/content.json'
-import geoJson from './generated/anatomy3d.json'
+import cardsJson from './generated/cards.json'
+import guidesJson from './generated/guides.json'
+import microCitesJson from './generated/micro_cites.json'
 
 export type V3 = [number, number, number]
 export interface SourceRef { title: string; url?: string | null }
@@ -47,12 +49,10 @@ interface Content {
   micro: { levels: MicroLevel[] }
   merImages: { src: string; caption: string; license: string; page: string }[]
   sources: Record<string, SourceRef>
-  creditsAssets: { file: string; license: string; author?: string; page?: string; shipped: boolean }[]
+  creditsAssets: { file: string; license: string; author?: string; page?: string; shipped: boolean; licenseUrl?: string; source?: string; modified?: string }[]
   manifestSource: Record<string, string | string[]>
   central: Record<string, unknown>
 }
-interface Geo {
-  frame: { bounds: [V3, V3] }
   landmarks: Record<string, number>
   organs: Record<string, OrganGeo>
   deep: Record<string, V3>
@@ -61,13 +61,11 @@ interface Geo {
   meridians: MeridianGeo[]
 }
 export const content = contentJson as unknown as Content
-export const geo = geoJson as unknown as Geo
 
 export const organById = new Map(content.organs.map((o) => [o.id, o]))
 export const organByMesh = new Map(content.organs.filter((o) => o.mesh).map((o) => [o.mesh as string, o]))
 export const chakraById = new Map(content.chakras.map((c) => [c.id, c]))
 export const meridianById = new Map(content.meridians.map((m) => [m.id, m]))
-export const meridianGeoById = new Map(geo.meridians.map((m) => [m.id, m]))
 
 /** short display name e.g. 名色脈輪 -> 名色 */
 export const chakraShort = (c: Chakra) => c.name_zh.replace('脈輪', '')
@@ -81,13 +79,41 @@ export const STATUS_LABEL: Record<ChakraStatus, string> = { confirmed: '已確�
 
 /** Five-phase colours for the 12 regular channels; extraordinary vessels get their own. */
 export const MERIDIAN_COLOR: Record<string, string> = {
-  LU: '#d9e6ff', LI: '#aebfe0', ST: '#ffcf5a', SP: '#f0b03c', HT: '#ff5c7a', SI: '#ff8a9a',
-  BL: '#4fa8ff', KI: '#2f7dff', PC: '#ff6fd0', TE: '#d48cff', GB: '#5dffa8', LR: '#2fd67c',
-  CV: '#45f0ff', GV: '#9b8cff', CHONG: '#ffe9a8', DAI: '#ffd07a', YINQIAO: '#7affe9', YANGQIAO: '#b0ff7a',
-  YINWEI: '#6ad0ff', YANGWEI: '#ffb27a',
+  LU: '#64748b', LI: '#475569', ST: '#d97706', SP: '#b45309', HT: '#dc2626', SI: '#e11d48',
+  BL: '#2563eb', KI: '#1e3a8a', PC: '#c026d3', TE: '#9333ea', GB: '#16a34a', LR: '#15803d',
+  CV: '#0891b2', GV: '#4f46e5', CHONG: '#a16207', DAI: '#ca8a04', YINQIAO: '#0d9488', YANGQIAO: '#65a30d',
+  YINWEI: '#0284c7', YANGWEI: '#ea580c',
 }
 export const ORGAN_GROUP_LABEL = { zang: '五臟', fu: '六腑', other: '其他' } as const
 
 export function srcList(ids: string[] | undefined | null): SourceRef[] {
   return (ids ?? []).map((id) => content.sources[id] ?? { title: id })
 }
+
+export interface NaerHit { id: string; en: string; zh: string; field: string }
+export interface Card {
+  la: string; en: string; zh: string; zhF?: string; enF?: string; naer: NaerHit[]; naerAgree: boolean; layer: string; loc: string
+  landmark?: string | null; nerve?: string; variant?: string | null; src: string[]
+}
+export const cards = cardsJson as unknown as { cards: Record<string, Card>; sources: Record<string, SourceRef> }
+export interface GuideLine { t: string; s: string | null; lv: string }
+export const guides = guidesJson as unknown as {
+  common: GuideLine[]; guides: Record<string, { find: GuideLine[]; focus: GuideLine[]; method: GuideLine[] }>
+  extraSources: Record<string, SourceRef>; note: string
+}
+export const microCites = microCitesJson as unknown as {
+  sources: Record<string, { title: string; url: string | null; checked: 'content' | 'link' }>
+  facts: Record<string, string[][]>; parts: Record<string, Record<string, string[]>>
+}
+/** any source id from any of our tables */
+export function anySource(id: string): SourceRef {
+  return content.sources[id] ?? cards.sources[id] ?? guides.extraSources[id] ?? (microCites.sources[id] as SourceRef | undefined) ?? { title: id }
+}
+/** human readable part name for a mesh key */
+export function partName(key: string, sex: 'm' | 'f' = 'm'): string {
+  const c = cards.cards[key]
+  if (c) return (sex === 'f' && c.zhF) || c.zh
+  const o = organByMesh.get(key)
+  return o?.name ?? key
+}
+export const SEX_LABEL = { m: '男', f: '女' } as const

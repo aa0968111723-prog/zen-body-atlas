@@ -1,183 +1,170 @@
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { Line } from '@react-three/drei'
-import { Tag } from './Tag'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
-import { chakraById, geo, type V3 } from '../data'
+import { chakraById, type V3 } from '../data'
+import { useGeo, type BodyGeo } from '../data/body'
 import { useStore } from '../store'
-import { dashedRingTexture, glowTexture, ringTexture } from './textures'
+import { discTexture, dashedRingTexture, dottedRingTexture, ringTexture, softHaloTexture } from './textures'
 import { medSequence } from '../lib/meditation'
+import { pick } from '../lib/select'
 
-export const GROUP_COLOR: Record<string, string> = { 地: '#ffb547', 人: '#ff6f9f', 天: '#b896ff' }
+/** 天/人/地 group colours (used only on dots and side bars; text stays ink) */
+export const GROUP_COLOR: Record<string, string> = { 地: '#c2410c', 人: '#be185d', 天: '#6d28d9' }
+export const LABEL_IDS = ['wushi', 'wuming', 'mingse', 'ruyi', 'mingxin', 'fayan', 'zhihui', 'chanxin'] as const
+/** label offsets (m, body frame) – spread the crowded head trio vertically */
 const LABEL_OFFSET: Record<string, V3> = {
-  chanxin: [0.17, 0.085, 0.02], zhihui: [0.17, 0.035, 0.02], fayan: [0.17, -0.015, 0.02],
-  mingxin: [-0.21, 0.03, 0.04], ruyi: [0.22, 0.0, 0.02], mingse: [-0.22, 0.0, 0.04], wuming: [0.22, -0.02, -0.03],
-  wushi: [-0.2, -0.05, 0.0],
+  chanxin: [0.2, 0.1, 0.02], zhihui: [0.2, 0.045, 0.02], fayan: [0.2, -0.01, 0.02],
+  mingxin: [-0.24, 0.03, 0.04], ruyi: [0.25, 0.0, 0.02], mingse: [-0.25, 0.0, 0.04], wuming: [0.25, -0.03, -0.03], wushi: [-0.23, -0.06, 0.0],
+}
+export const labelEls = new Map<string, HTMLElement>()
+
+export function chakraAnchor(g: BodyGeo, id: string): V3 | null {
+  const a = g.chakras[id]
+  if (!a) return null
+  if (id === 'ruyi' && a.pair) return [(a.pair[0][0] + a.pair[1][0]) / 2, (a.pair[0][1] + a.pair[1][1]) / 2, (a.pair[0][2] + a.pair[1][2]) / 2]
+  return a.pos ?? null
+}
+export function labelPos(g: BodyGeo, id: string): V3 | null {
+  const a = id === 'ruyi' ? g.chakras.ruyi?.pair?.[0] ?? null : chakraAnchor(g, id)
+  if (!a) return null
+  const o = LABEL_OFFSET[id] ?? [0.2, 0, 0]
+  return [a[0] + o[0], a[1] + o[1], a[2] + o[2]]
 }
 
 const _p = new THREE.Vector3()
-interface MarkerProps { id: string; pos: V3; status: 'confirmed' | 'partial'; color: string; size?: number; region?: [number, number] }
-
-function Marker({ id, pos, status, color, size = 1, region }: MarkerProps) {
+function Marker({ id, pos, kind, color, size = 1 }: { id: string; pos: V3; kind: 'solid' | 'dashed' | 'dotted'; color: string; size?: number }) {
   const core = useRef<THREE.Sprite>(null)
   const ring = useRef<THREE.Sprite>(null)
   const halo = useRef<THREE.Sprite>(null)
   const mats = useMemo(() => {
     const c = new THREE.Color(color)
+    const o = { depthTest: false, depthWrite: false, transparent: true }
     return {
-      core: new THREE.SpriteMaterial({ map: glowTexture(), color: c, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true }),
-      halo: new THREE.SpriteMaterial({ map: glowTexture(), color: c, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true, opacity: 0.35 }),
-      ring: new THREE.SpriteMaterial({ map: status === 'confirmed' ? ringTexture() : dashedRingTexture(), color: c, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true }),
+      core: new THREE.SpriteMaterial({ map: discTexture(), color: c, ...o }),
+      halo: new THREE.SpriteMaterial({ map: softHaloTexture(), color: c, opacity: 0.5, ...o }),
+      ring: new THREE.SpriteMaterial({ map: kind === 'solid' ? ringTexture() : kind === 'dashed' ? dashedRingTexture() : dottedRingTexture(), color: c, ...o }),
     }
-  }, [color, status])
+  }, [color, kind])
   useFrame(({ clock, camera }) => {
     const st = useStore.getState()
     const t = clock.getElapsedTime()
-    const near = THREE.MathUtils.clamp(camera.position.distanceTo(_p.set(pos[0], pos[1], pos[2])) / 2.6, 0.32, 1)
+    const near = THREE.MathUtils.clamp(camera.position.distanceTo(_p.set(pos[0], pos[1], pos[2])) / 2.6, 0.3, 1)
     const sel = st.selection?.kind === 'chakra' && st.selection.id === id
-    let intensity = 1
-    let scale = 1
+    let a = 1, scale = 1, haloOn = 0
     if (st.mode === 'meditate') {
       const seq = medSequence(st.medOrder)
       const active = st.medIndex >= 0 ? seq[st.medIndex] : null
-      const doneIdx = seq.indexOf(id)
-      if (active === id) { intensity = 1.6; scale = 1.5 + 0.18 * Math.sin(t * 1.4) }
-      else if (st.medIndex >= 0 && doneIdx >= 0 && doneIdx < st.medIndex) { intensity = 0.55; scale = 0.9 }
-      else intensity = st.medIndex < 0 ? 0.8 : 0.22
-    } else if (sel) { intensity = 1.5; scale = 1.35 + 0.12 * Math.sin(t * 3) }
-    else if (st.selection && st.selection.kind === 'chakra') intensity = 0.45
-    else if (st.selection) { intensity = 0.18; scale = 0.6 }
-    const partial = status === 'partial'
-    const s = 0.05 * size * scale * near
-    if (core.current) {
-      core.current.scale.set(partial ? s * 0.45 : s, (partial ? s * 0.45 : s) * (region ? 2.4 : 1), 1)
-      mats.core.opacity = Math.min(1, (partial ? 0.55 : 0.95) * intensity)
-    }
-    if (halo.current) {
-      const h = s * 3.2 * (1 + 0.06 * Math.sin(t * 2 + pos[1] * 9))
-      halo.current.scale.set(h, h * (region ? 1.9 : 1), 1)
-      mats.halo.opacity = 0.22 * intensity
-    }
-    if (ring.current) {
-      const r = s * 2.1
-      ring.current.scale.set(r, r, 1)
-      mats.ring.rotation = t * (partial ? -0.35 : 0.5)
-      mats.ring.opacity = Math.min(1, 0.85 * intensity)
-    }
+      const di = seq.indexOf(id)
+      if (active === id) { scale = 1.45 + 0.15 * Math.sin(t * 1.4); haloOn = 1 }
+      else if (st.medIndex >= 0 && di >= 0 && di < st.medIndex) { a = 0.6; scale = 0.85 }
+      else a = st.medIndex < 0 ? 0.9 : 0.35
+    } else if (sel) { scale = 1.3 + 0.1 * Math.sin(t * 3); haloOn = 1 }
+    else if (st.selection?.kind === 'chakra') a = 0.55
+    else if (st.selection) { a = 0.3; scale = 0.7 }
+    const s = 0.034 * size * scale * near
+    const solid = kind === 'solid'
+    core.current?.scale.set(solid ? s : s * 0.55, solid ? s : s * 0.55, 1)
+    mats.core.opacity = a * (solid ? 1 : 0.85)
+    const h = s * (2.6 + 0.4 * Math.sin(t * 2.2))
+    halo.current?.scale.set(h, h, 1)
+    mats.halo.opacity = 0.45 * haloOn
+    ring.current?.scale.set(s * 1.75, s * 1.75, 1)
+    mats.ring.rotation = t * (solid ? 0.3 : -0.3)
+    mats.ring.opacity = a
   })
-  const onClick = (e: ThreeEvent<MouseEvent>) => {
-    if (e.delta > 8) return
+  const click = (e: ThreeEvent<MouseEvent>) => {
+    if (e.delta > 8 || useStore.getState().mode === 'micro') return
     e.stopPropagation()
-    if (useStore.getState().mode === 'micro') return
-    useStore.getState().select({ kind: 'chakra', id })
+    if (useStore.getState().mode === 'meditate') return
+    pick('chakra', id)
   }
   return (
-    <group position={pos}>
-      <sprite ref={halo} material={mats.halo} renderOrder={10} raycast={() => null} />
-      <sprite ref={core} material={mats.core} renderOrder={11} onClick={onClick} />
-      <sprite ref={ring} material={mats.ring} renderOrder={12} raycast={() => null} />
-      {region && (
-        <Line points={[[0, region[0] - pos[1], 0], [0, region[1] - pos[1], 0]]} color={color} lineWidth={1.4} dashed dashSize={0.012} gapSize={0.01} transparent opacity={0.7} depthTest={false} renderOrder={12} />
-      )}
+    <group position={pos} name={'chakra-' + id}>
+      <sprite ref={halo} material={mats.halo} renderOrder={20} raycast={() => null} />
+      <sprite ref={ring} material={mats.ring} renderOrder={22} raycast={() => null} />
+      <sprite ref={core} material={mats.core} renderOrder={21} onClick={click} />
+      {/* invisible enlarged hit target (>= 44 px on phones) */}
+      <mesh onClick={click} visible={false}><sphereGeometry args={[0.03, 8, 6]} /></mesh>
     </group>
   )
 }
 
-export const LABEL_IDS = ['wushi', 'wuming', 'mingse', 'ruyi', 'mingxin', 'fayan', 'zhihui', 'chanxin'] as const
-/** DOM label elements, registered by ui/ChakraLabels; positioned every frame by LabelProjector. */
-export const labelEls = new Map<string, HTMLElement>()
-
-function labelAnchor(id: string): V3 {
-  const G = geo.chakras
-  if (id === 'ruyi') return (G.ruyi.pair ?? [[0, 1, 0]])[0]
-  return G[id as 'wushi'].pos as V3
-}
-export function labelPos(id: string): V3 {
-  const a = labelAnchor(id)
-  const off = LABEL_OFFSET[id] ?? [0.2, 0, 0]
-  return [a[0] + off[0], a[1] + off[1], a[2] + off[2]]
-}
-
-function Label({ id }: { id: string }) {
-  const c = chakraById.get(id)
-  const anchor = labelAnchor(id)
-  const at = labelPos(id)
-  const off = LABEL_OFFSET[id] ?? [0.2, 0, 0]
-  const color = GROUP_COLOR[c?.group ?? '地']
-  const selected = useStore((s) => s.selection?.kind === 'chakra' && s.selection.id === id)
-  if (!c) return null
-  const elbow: V3 = [at[0] - Math.sign(off[0]) * 0.03, at[1], at[2]]
-  return <Line points={[anchor, elbow, at]} color={color} lineWidth={1} transparent opacity={selected ? 0.95 : 0.5} depthTest={false} renderOrder={9} />
+function LabelLeaders({ g }: { g: BodyGeo }) {
+  const sel = useStore((s) => (s.selection?.kind === 'chakra' ? s.selection.id : null))
+  return (
+    <>
+      {LABEL_IDS.map((id) => {
+        const a = id === 'ruyi' ? g.chakras.ruyi?.pair?.[0] : chakraAnchor(g, id)
+        const at = labelPos(g, id)
+        if (!a || !at) return null
+        const c = GROUP_COLOR[chakraById.get(id)?.group ?? '地']
+        const elbow: V3 = [at[0] - Math.sign(at[0] - a[0]) * 0.035, at[1], at[2]]
+        return <Line key={id} points={[a, elbow, at]} color={c} lineWidth={1} transparent opacity={sel === id ? 0.95 : 0.45} depthTest={false} renderOrder={19} />
+      })}
+    </>
+  )
 }
 
 const _v = new THREE.Vector3()
-function LabelProjector() {
-  const pts = useMemo(() => Object.fromEntries(LABEL_IDS.map((id) => [id, labelPos(id)])), [])
+function LabelProjector({ g }: { g: BodyGeo }) {
+  const pts = useMemo(() => Object.fromEntries(LABEL_IDS.map((id) => [id, labelPos(g, id)])), [g])
   useFrame(({ camera, size }) => {
     for (const id of LABEL_IDS) {
       const el = labelEls.get(id)
-      if (!el) continue
       const p = pts[id]
+      if (!el || !p) continue
       _v.set(p[0], p[1], p[2]).project(camera)
-      const vis = _v.z < 1 && Math.abs(_v.x) < 1.3 && Math.abs(_v.y) < 1.3
+      const vis = _v.z < 1 && Math.abs(_v.x) < 1.25 && Math.abs(_v.y) < 1.25
       el.style.visibility = vis ? 'visible' : 'hidden'
-      const x = (_v.x * 0.5 + 0.5) * size.width
-      const y = (-_v.y * 0.5 + 0.5) * size.height
-      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`
+      el.style.transform = `translate(${((_v.x * 0.5 + 0.5) * size.width).toFixed(1)}px, ${((-_v.y * 0.5 + 0.5) * size.height).toFixed(1)}px) translate(-50%, -50%)`
     }
   })
   return null
 }
 
 export function Chakras() {
+  const sex = useStore((s) => s.sex)
+  const g = useGeo(sex)
   const show = useStore((s) => s.layers.chakras)
   const labels = useStore((s) => s.layers.labels)
   const mode = useStore((s) => s.mode)
   const selection = useStore((s) => s.selection)
-  if (mode === 'micro') return null
-  if (!show && mode !== 'meditate') return null
-  const G = geo.chakras
+  if (!g || mode === 'micro' || (!show && mode !== 'meditate')) return null
+  const C = g.chakras
   const col = (id: string) => GROUP_COLOR[chakraById.get(id)?.group ?? '地']
-  const ms = G.mingse
-  const selMingse = selection?.kind === 'chakra' && selection.id === 'mingse'
-  const selFayan = selection?.kind === 'chakra' && selection.id === 'fayan'
+  const sel = selection?.kind === 'chakra' ? selection.id : null
+  const m = C.mingse
   return (
     <group name="chakras">
-      {(['wushi', 'mingse', 'mingxin', 'zhihui', 'chanxin'] as const).map((id) => (
-        <Marker key={id} id={id} pos={G[id].pos as V3} status="confirmed" color={col(id)} size={id === 'zhihui' || id === 'chanxin' ? 0.62 : 1} />
-      ))}
-      <Marker id="wuming" pos={G.wuming.pos as V3} status="confirmed" color={col('wuming')} region={[G.wuming.region!.yMin, G.wuming.region!.yMax]} />
-      <Marker id="fayan" pos={G.fayan.pos as V3} status="partial" color={col('fayan')} size={0.62} />
-      {(G.ruyi.pair ?? []).map((p, i) => <Marker key={i} id="ruyi" pos={p} status="partial" color={col('ruyi')} size={0.9} />)}
-      {/* 名色 depth: navel skin -> two disputed depth candidates */}
-      {ms.navel && ms.depthCandidates && (
-        <group>
-          <Line points={[ms.navel, [ms.navel[0], ms.navel[1], ms.navel[2] - 0.065]]} color={col('mingse')} lineWidth={1.2} dashed dashSize={0.006} gapSize={0.005} transparent opacity={0.75} depthTest={false} renderOrder={9} />
-          {ms.depthCandidates.map((d, di) => (
-            <group key={d.label} position={[ms.navel![0], ms.navel![1], ms.navel![2] - d.depth_m]}>
-              <mesh renderOrder={12}>
-                <sphereGeometry args={[0.004, 10, 8]} />
-                <meshBasicMaterial color="#fff2c8" depthTest={false} transparent />
-              </mesh>
-              {selMingse && (
-                <Tag className="depth-tag" text={d.label + '？'} dx={di ? 64 : -64} dy={di ? 12 : -12} />
-              )}
-            </group>
+      {(['wushi', 'mingxin', 'zhihui', 'chanxin'] as const).map((id) => C[id]?.pos && <Marker key={id} id={id} pos={C[id].pos as V3} kind="solid" color={col(id)} />)}
+      {m?.pos && m.navel && (
+        <>
+          <Marker id="mingse" pos={m.pos} kind="solid" color={col('mingse')} />
+          {/* navel (skin) -> depth candidates: 一寸三分 / 三指寬 */}
+          <Line points={[m.navel, [m.navel[0], m.navel[1], m.navel[2] - (m.depthCandidates?.[1]?.depth_m ?? 0.055)]]} color={col('mingse')} lineWidth={1.2} dashed dashSize={0.006} gapSize={0.005} depthTest={false} renderOrder={19} transparent opacity={sel === 'mingse' ? 0.95 : 0.5} />
+          {sel === 'mingse' && m.depthCandidates?.map((d) => (
+            <mesh key={d.label} position={[m.navel![0], m.navel![1], m.navel![2] - d.depth_m]} renderOrder={23}>
+              <sphereGeometry args={[0.0045, 12, 10]} /><meshBasicMaterial color="#ffffff" depthTest={false} transparent />
+            </mesh>
           ))}
-        </group>
+        </>
       )}
-      {selFayan && G.fayan.alt && (
-        <group>
-          <Marker id="fayan" pos={G.fayan.alt.pos} status="partial" color="#8fa0ff" size={0.4} />
-          <Tag position={[G.fayan.alt.pos[0] + 0.1, G.fayan.alt.pos[1] - 0.04, G.fayan.alt.pos[2]]} className="depth-tag" text="腦下垂體（爭議）" />
-        </group>
+      {C.ruyi?.pair?.map((p, i) => <Marker key={'ruyi' + i} id="ruyi" pos={p} kind="dashed" color={col('ruyi')} size={0.85} />)}
+      {C.fayan?.pos && <Marker id="fayan" pos={C.fayan.pos} kind="dashed" color={col('fayan')} size={0.85} />}
+      {C.fayan?.alt && sel === 'fayan' && <Marker id="fayan" pos={C.fayan.alt.pos} kind="dotted" color={col('fayan')} size={0.7} />}
+      {C.chanxin?.ref && sel === 'chanxin' && (
+        <Line points={[C.chanxin.ref, C.chanxin.pos as V3]} color={col('chanxin')} lineWidth={1.2} dashed dashSize={0.008} gapSize={0.006} depthTest={false} renderOrder={19} transparent opacity={0.85} />
       )}
-      {labels && mode === 'atlas' && (!selection || selection.kind === 'chakra') && (
-        <group>
-          {LABEL_IDS.map((id) => <Label key={id} id={id} />)}
-          <LabelProjector />
-        </group>
+      {C.wuming?.region && C.wuming.pos && (
+        <>
+          <Marker id="wuming" pos={C.wuming.pos} kind="dashed" color={col('wuming')} size={0.9} />
+          <Line points={[[C.wuming.pos[0] - 0.02, C.wuming.region.yMax, C.wuming.pos[2]], [C.wuming.pos[0], C.wuming.region.yMax, C.wuming.pos[2]], [C.wuming.pos[0], C.wuming.region.yMin, C.wuming.pos[2]], [C.wuming.pos[0] - 0.02, C.wuming.region.yMin, C.wuming.pos[2]]]}
+            color={col('wuming')} lineWidth={2} depthTest={false} renderOrder={19} transparent opacity={sel === 'wuming' ? 1 : 0.6} />
+        </>
       )}
+      {labels && mode === 'atlas' && <LabelLeaders g={g} />}
+      <LabelProjector g={g} />
     </group>
   )
 }

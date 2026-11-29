@@ -1,32 +1,32 @@
-import { organByMesh, meridianById } from '../data'
+import { organByMesh, meridianById, partName } from '../data'
 import { useStore } from '../store'
+import { useGeo } from '../data/body'
 
-/** Decorative HUD frame + hover readout + persistent disclaimer. */
+/** hover readout + model readout + persistent disclaimer */
 export function HudFrame() {
   const hover = useStore((s) => s.hover)
   const mode = useStore((s) => s.mode)
+  const sex = useStore((s) => s.sex)
+  const g = useGeo(sex)
   let hv = ''
   if (hover?.startsWith('mer:')) hv = meridianById.get(hover.slice(4))?.name ?? ''
+  else if (hover?.startsWith('pt:')) hv = hover.slice(3)
   else if (hover) {
     const o = organByMesh.get(hover)
-    hv = o ? `${o.name.replace('（解剖學脾臟）', '')}${o.tcm && o.tcm !== o.name ? '・' + o.tcm : ''}` : ''
+    hv = o ? `${partName(hover, sex)}${o.tcm && o.tcm !== o.name ? '・' + o.tcm : ''}` : partName(hover, sex)
   }
+  const h = g ? (g.parts.skin.max[1] - g.parts.skin.min[1]).toFixed(2) : '—'
   return (
-    <div className="hud" aria-hidden={!hv}>
-      <span className="corner tl" /><span className="corner tr" /><span className="corner bl" /><span className="corner br" />
+    <div className="hud">
       {mode === 'atlas' && (
-        <div className="hud-read">
-          <span>BP3D・TARO ♂</span><span>1.72 m</span><span>Y↑ +Z 前</span>
+        <div className="hud-read" data-testid="hud-read">
+          <span>{sex === 'm' ? 'BodyParts3D・男' : 'HRA VH_F・女'}</span><span>身高 {h} m</span><span>實際比例</span>
         </div>
       )}
-      {hv && <div className="hover-tip" data-testid="hover-tip">{hv}</div>}
+      {hv && <div className="hover-tip" data-testid="hover-tip" role="status">{hv}</div>}
     </div>
   )
 }
 export function Disclaimer() {
-  return (
-    <footer className="disclaimer" data-testid="disclaimer">
-      學習用，非醫療建議 <span>・For learning only</span>
-    </footer>
-  )
+  return <footer className="disclaimer" data-testid="disclaimer">學習用，非醫療建議<span>・For learning only, not medical advice</span></footer>
 }

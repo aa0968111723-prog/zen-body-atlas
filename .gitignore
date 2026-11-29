@@ -29,3 +29,8 @@ test-results/
 playwright-report/
 .env
 .env.*
+tools/calib-meshes/
+
+__pycache__/
+tools/terms/raw/
+tools/terms/naer.log

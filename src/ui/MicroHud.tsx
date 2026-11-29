@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ChevronDown, Minus, Pause, Play, Plus, RotateCcw } from 'lucide-react'
-import { content } from '../data'
+import { anySource, content, microCites } from '../data'
 import { useStore } from '../store'
 import { fmtLen, physicalLog, stageIndexAt, stagesFor, Z_MAX } from '../three/micro/stages'
 
@@ -47,13 +47,22 @@ export function MicroHud() {
           ))}
         </div>
       </div>
-      <section className="micro-card glass" data-testid="micro-card">
+      <section className={"micro-card" + (more ? " open" : "")} data-testid="micro-card">
         <h3>{lv?.name.replace('器官：', '')}<small>{subtitle}</small></h3>
         <p>{lv?.explanation.split('。').slice(0, 2).join('。')}。</p>
-        <button className="more-btn" onClick={() => setMore(!more)}>事實與圖<ChevronDown size={14} /></button>
+        <button className="more-btn" aria-expanded={more} onClick={() => setMore(!more)} data-testid="micro-more">事實、出處與圖<ChevronDown size={16} /></button>
         {more && lv && (
           <div className="more-body">
-            <ul>{lv.facts.slice(0, 3).map((f, i) => <li key={i}>{f}</li>)}</ul>
+            <ol className="facts" data-testid="micro-facts">{lv.facts.map((f, i) => (
+              <li key={i}>{f}
+                <span className="cites">{(microCites.facts[lv.id]?.[i] ?? []).map((id) => {
+                  const src = anySource(id)
+                  const ck = microCites.sources[id]?.checked
+                  return src.url
+                    ? <a key={id} href={src.url} target="_blank" rel="noreferrer" title={src.title + (ck === 'content' ? '（已核對內文）' : ck === 'link' ? '（僅核對連結）' : '')} className={'cite ' + (ck ?? '')}>{src.title.split(/[.,:]/)[0].slice(0, 28)}</a>
+                    : <span key={id} className="cite calc" title={src.title}>{id === 'calc' ? '本站計算' : src.title.slice(0, 28)}</span>
+                })}</span>
+              </li>))}</ol>
             <div className="imgs">
               {lv.images.map((im) => (
                 <figure key={im.src}>
@@ -66,7 +75,7 @@ export function MicroHud() {
         )}
         <p className="fine">3D 為示意；視覺比例壓縮，刻度為真實對數尺度。</p>
       </section>
-      <div className="micro-ctrl glass">
+      <div className="micro-ctrl">
         <button onClick={() => go(0)} aria-label="回到人體" data-testid="micro-reset"><RotateCcw size={15} /></button>
         <button onClick={() => go(target - 0.5)} aria-label="縮小" data-testid="micro-out"><Minus size={16} /></button>
         <input type="range" min={0} max={Z_MAX} step={0.01} value={target} onChange={(e) => go(Number(e.target.value))} aria-label="縮放" data-testid="micro-slider" />

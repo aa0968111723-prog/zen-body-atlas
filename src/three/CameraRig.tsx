@@ -1,50 +1,69 @@
 import { useEffect, useRef } from 'react'
 import { CameraControls } from '@react-three/drei'
+import { useThree } from '@react-three/fiber'
 import type CameraControlsImpl from 'camera-controls'
-import { geo, organById, meridianGeoById, type V3 } from '../data'
-import { VIRTUAL_POS } from './VirtualOrgans'
+import { organById, type V3 } from '../data'
+import { useGeoStore, type BodyGeo } from '../data/body'
+import { useAcu } from '../data/body'
+import { chakraAnchor } from './Chakras'
 import { useStore } from '../store'
 
-const CENTER: V3 = [0, 0.8, 0.09]
-function frameFor(): { pos: V3; target: V3 } | null {
+function center(g: BodyGeo | null): V3 {
+  if (!g) return [0, 0.8, 0.09]
+  const s = g.parts.skin
+  return [g.midlineX, (s.min[1] + s.max[1]) / 2, 0.09]
+}
+function box(g: BodyGeo, name: string) {
+  const p = g.parts[name]
+  if (!p) return null
+  const c: V3 = [(p.min[0] + p.max[0]) / 2, (p.min[1] + p.max[1]) / 2, (p.min[2] + p.max[2]) / 2]
+  const size = Math.max(p.max[0] - p.min[0], p.max[1] - p.min[1], p.max[2] - p.min[2])
+  return { c, size }
+}
+const POSTERIOR = new Set(['wuming', 'ruyi'])
+
+function frameFor(g: BodyGeo): { pos: V3; target: V3 } | null {
   const s = useStore.getState()
   const sel = s.selection
   if (!sel) return null
-  if (sel.kind === 'organ') {
-    const o = organById.get(sel.id)
-    const g = o?.mesh ? geo.organs[o.mesh] : null
-    if (!g) {
-      const v = VIRTUAL_POS[sel.id]
-      if (!v) return null
-      return { target: v, pos: [v[0] + 0.15, v[1] + 0.04, v[2] + 0.5] }
-    }
-    const size = Math.max(g.max[0] - g.min[0], g.max[1] - g.min[1], g.max[2] - g.min[2])
-    const d = Math.max(0.85, size * 4.6)
-    const t = g.center
-    return { target: t, pos: [t[0] + d * 0.25, t[1] + d * 0.12, t[2] + d] }
+  const front = (t: V3, d: number, back = false, side = 0.25): { pos: V3; target: V3 } => ({ target: t, pos: [t[0] + d * side, t[1] + d * 0.1, t[2] + (back ? -d : d)] })
+  if (sel.kind === 'organ' || sel.kind === 'part') {
+    const key = sel.kind === 'organ' ? organById.get(sel.id)?.mesh : sel.id
+    const b = key ? box(g, key) : null
+    if (!b) return null
+    const spine = /^(vert_|disc_|sacrum|coccyx|cord_|spinal)/.test(key ?? '')
+    return front(b.c, Math.max(0.55, b.size * 4.2), spine, spine ? -0.45 : 0.25)
   }
   if (sel.kind === 'chakra') {
-    const c = geo.chakras[sel.id]
-    const p = c?.pos ?? c?.pair?.[0]
+    const p = chakraAnchor(g, sel.id)
     if (!p) return null
-    const back = sel.id === 'wuming' || sel.id === 'ruyi'
-    const head = p[1] > 1.45
-    const d = head ? 0.55 : 0.95
-    const t: V3 = sel.id === 'ruyi' ? [0, p[1], p[2]] : p
-    return { target: t, pos: [t[0] + d * 0.35, t[1] + 0.05, t[2] + (back ? -d : d)] }
+    const head = p[1] > g.parts.skin.max[1] - 0.25
+    return front(p, head ? 0.6 : 1.0, POSTERIOR.has(sel.id), 0.35)
   }
   if (sel.kind === 'meridian') {
-    const g = meridianGeoById.get(sel.id)
-    if (!g) return null
-    const pts = Object.values(g.lines).flat()
-    let minY = 9, maxY = -9, z = 0
-    for (const p of pts) { minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]); z += p[2] }
+    const pts = Object.values(g.lines[sel.id] ?? {}).flat(2) as unknown as V3[]
+    if (!pts.length) return null
+    let lo = 9, hi = -9, z = 0
+    for (const p of pts) { lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); z += p[2] }
     z /= pts.length
-    const back = z < 0.05
-    const h = maxY - minY
-    const t: V3 = [0, (minY + maxY) / 2, 0.09]
-    const d = Math.max(1.1, h * 1.9)
-    return { target: t, pos: [d * 0.18, t[1] + 0.05, back ? 0.09 - d : 0.09 + d] }
+    const t: V3 = [g.midlineX, (lo + hi) / 2, 0.09]
+    return front(t, Math.max(1.1, (hi - lo) * 1.9), z < 0.07, 0.18)
+  }
+  if (sel.kind === 'point') {
+    const q = g.points[sel.id]
+    const p = q?.[sel.side ?? 'L'] ?? q?.M ?? q?.L ?? q?.R
+    if (!p) return null
+    const ax: V3 = [g.midlineX, p[1], 0.09]
+    const dx = p[0] - ax[0], dz = p[2] - ax[2]
+    const n = Math.hypot(dx, dz) || 1
+    const d = 0.55
+    const head = p[1] > g.parts.skin.max[1] - 0.3
+    return { target: p, pos: [p[0] + (dx / n) * d, p[1] + (head ? 0.08 : 0.05), p[2] + (dz / n) * d] }
+  }
+  if (sel.kind === 'sanjiao') {
+    const z = g.sanjiao.zones.find((x) => x.id === sel.id)
+    if (!z) return null
+    return front([g.midlineX, (z.yMin + z.yMax) / 2, 0.09], 1.15, false, 0.2)
   }
   return null
 }
@@ -53,42 +72,45 @@ export function CameraRig() {
   const ref = useRef<CameraControlsImpl | null>(null)
   const view = useStore((s) => s.view)
   const mode = useStore((s) => s.mode)
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 760
-  const baseDist = isMobile ? 4.3 : 3.3
+  const sex = useStore((s) => s.sex)
+  const g = useGeoStore((s) => s[sex])
+  const sheet = useStore((s) => s.sheet)
+  const { size } = useThree()
+  const mobile = size.width < 768
+  const portrait = size.height > size.width
+  const baseDist = portrait ? 4.6 : mobile ? 3.8 : 3.3
   useEffect(() => {
     const c = ref.current
     if (!c) return
-    const [x, y, z] = CENTER
+    const [x, y, z] = center(g)
     const d = baseDist
+    // on phones the half-open sheet covers the lower half: aim lower so the subject sits in the upper 45 %
+    const lift = mobile && sheet !== 'closed' ? 0.22 : 0
     switch (view.name) {
-      case 'front': c.setLookAt(x, y, z + d, x, y, z, true); break
-      case 'back': c.setLookAt(x, y, z - d, x, y, z, true); break
-      case 'left': c.setLookAt(x + d, y, z, x, y, z, true); break
-      case 'right': c.setLookAt(x - d, y, z, x, y, z, true); break
+      case 'front': c.setLookAt(x, y, z + d, x, y - lift, z, true); break
+      case 'back': c.setLookAt(x, y, z - d, x, y - lift, z, true); break
+      case 'left': c.setLookAt(x + d, y, z, x, y - lift, z, true); break
+      case 'right': c.setLookAt(x - d, y, z, x, y - lift, z, true); break
       case 'focus': {
-        const f = frameFor()
-        if (f) c.setLookAt(...f.pos, ...f.target, true)
+        const f = g ? frameFor(g) : null
+        if (f) {
+          const dist = Math.hypot(f.pos[0] - f.target[0], f.pos[1] - f.target[1], f.pos[2] - f.target[2])
+          const k = mobile && sheet !== 'closed' ? dist * 0.24 : 0
+          c.setLookAt(f.pos[0], f.pos[1] - k, f.pos[2], f.target[0], f.target[1] - k, f.target[2], true)
+        }
         break
       }
-      default: c.setLookAt(x + d * 0.28, y + 0.12, z + d * 0.96, x, y, z, true)
+      default: c.setLookAt(x + d * 0.26, y + 0.12, z + d * 0.97, x, y - lift, z, true)
     }
-  }, [view, baseDist])
+  }, [view, baseDist, g, mobile, sheet])
   useEffect(() => {
     const c = ref.current
-    if (!c) return
-    const [x, y, z] = CENTER
-    if (mode === 'meditate') c.setLookAt(x, y + 0.05, z + baseDist * 0.95, x, y + 0.05, z, true)
-  }, [mode, baseDist])
+    if (!c || mode !== 'meditate') return
+    const [x, y, z] = center(g)
+    c.setLookAt(x, y + 0.02, z + baseDist * 0.92, x, y - (mobile ? 0.05 : 0), z, true)
+  }, [mode, baseDist, g, mobile])
+  useAcu((s) => s.data)
   return (
-    <CameraControls
-      ref={ref}
-      makeDefault
-      minDistance={0.25}
-      maxDistance={7}
-      smoothTime={0.45}
-      draggingSmoothTime={0.12}
-      dollySpeed={0.6}
-      enabled={mode === 'atlas'}
-    />
+    <CameraControls ref={ref} makeDefault minDistance={0.22} maxDistance={7} smoothTime={0.45} draggingSmoothTime={0.12} dollySpeed={0.6} enabled={mode === 'atlas'} />
   )
 }

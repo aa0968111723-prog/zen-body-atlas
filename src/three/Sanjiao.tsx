@@ -1,40 +1,38 @@
-import { useMemo } from 'react'
-import * as THREE from 'three'
+import { Line } from '@react-three/drei'
+import type { ThreeEvent } from '@react-three/fiber'
 import { Tag } from './Tag'
-import { geo } from '../data'
+import { useGeo } from '../data/body'
 import { useStore } from '../store'
+import { pick } from '../lib/select'
+import type { V3 } from '../data'
 
-const COL: Record<string, string> = { upper: '#7fd8ff', middle: '#ffd27a', lower: '#ff8fb1' }
+export const SJ_COLOR: Record<string, string> = { upper: '#0e7490', middle: '#b45309', lower: '#7c3aed' }
+
+/** 三焦: zones bounded by the diaphragm dome and the umbilical plane, cut from this model's skin (not a box). */
 export function Sanjiao() {
+  const sex = useStore((s) => s.sex)
+  const g = useGeo(sex)
   const on = useStore((s) => s.layers.sanjiao)
   const mode = useStore((s) => s.mode)
-  const sel = useStore((s) => s.selection)
-  const mats = useMemo(
-    () =>
-      Object.fromEntries(
-        Object.entries(COL).map(([k, c]) => [
-          k,
-          new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }),
-        ]),
-      ),
-    [],
-  )
-  const edge = useMemo(() => new THREE.MeshBasicMaterial({ color: '#bff', transparent: true, opacity: 0.35, depthWrite: false }), [])
-  if (mode !== 'atlas' || (!on && sel?.id !== 'sanjiao')) return null
+  const sel = useStore((s) => (s.selection?.kind === 'sanjiao' ? s.selection.id : null))
+  if (!g || mode !== 'atlas' || (!on && !sel)) return null
+  const { zones, boundaries } = g.sanjiao
+  const loops = Object.entries(boundaries).filter(([, b]) => b.loop.length > 3)
+  const click = (id: string) => (e: ThreeEvent<MouseEvent>) => { if (e.delta > 8) return; e.stopPropagation(); pick('sanjiao', id) }
+  const x = g.midlineX
+  const front = (y: number): V3 => [x - 0.2, y, 0.16]
   return (
     <group name="sanjiao">
-      {geo.sanjiao.map((z) => {
-        const h = z.yMax - z.yMin
-        const cy = (z.yMin + z.yMax) / 2
+      {loops.map(([k, b]) => (
+        <Line key={k} points={[...b.loop, b.loop[0]]} color="#334155" lineWidth={1.6} dashed dashSize={0.012} gapSize={0.008} transparent opacity={0.85} depthTest={false} renderOrder={18} />
+      ))}
+      {zones.map((z) => {
+        const mid = (z.yMin + z.yMax) / 2
+        const isSel = sel === z.id
         return (
-          <group key={z.id} position={[0, cy, 0.085]}>
-            <mesh scale={[0.2, 1, 0.135]} material={mats[z.id]} renderOrder={6} raycast={() => null}>
-              <cylinderGeometry args={[1, 1, h - 0.004, 48, 1, true]} />
-            </mesh>
-            <mesh position={[0, h / 2, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[0.2, 0.135, 1]} material={edge} renderOrder={6} raycast={() => null}>
-              <ringGeometry args={[0.985, 1, 64]} />
-            </mesh>
-            <Tag position={[-0.27, 0, 0]} className="zone-tag" text={z.label} color={COL[z.id]} />
+          <group key={z.id}>
+            <Line points={[front(z.yMax - 0.004), front(z.yMin + 0.004)]} color={SJ_COLOR[z.id]} lineWidth={isSel ? 7 : 5} transparent opacity={sel && !isSel ? 0.35 : 0.95} depthTest={false} renderOrder={18} onClick={click(z.id)} />
+            <Tag position={front(mid)} className={'sj-tag' + (isSel ? ' on' : '')} text={z.label} dx={-30} color={SJ_COLOR[z.id]} />
           </group>
         )
       })}

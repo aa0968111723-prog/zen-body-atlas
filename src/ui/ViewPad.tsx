@@ -9,11 +9,11 @@ export function ViewPad() {
   const mode = useStore((s) => s.mode)
   if (mode !== 'atlas') return null
   return (
-    <div className="viewpad glass" role="group" aria-label="視角">
+    <div className="viewpad" role="group" aria-label="視角">
       {V.map((v) => (
         <button key={v.id} onClick={() => req(v.id)} data-testid={'view-' + v.id} title={v.label + '面'}>{v.label}</button>
       ))}
-      <button onClick={() => { useStore.getState().select(null); req('reset') }} aria-label="重置視角" data-testid="view-reset"><RotateCcw size={14} /></button>
+      <button onClick={() => { useStore.getState().select(null); req('reset') }} aria-label="重置視角" data-testid="view-reset"><RotateCcw size={16} /></button>
     </div>
   )
 }
