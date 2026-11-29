@@ -1,0 +1,31 @@
+import { CHAKRA_STATUS, chakraById, chakraShort } from '../data'
+import { useStore } from '../store'
+import { GROUP_COLOR, LABEL_IDS, labelEls } from '../three/Chakras'
+
+/** Chakra name tags (DOM), projected onto the 3D anchors by LabelProjector. */
+export function ChakraLabels() {
+  const show = useStore((s) => s.layers.chakras && s.layers.labels && s.mode === 'atlas' && s.loaded)
+  const sel = useStore((s) => (s.selection?.kind === 'chakra' ? s.selection.id : null))
+  if (!show) return null
+  return (
+    <div className="ck-layer" aria-label="脈輪標籤">
+      {LABEL_IDS.map((id) => {
+        const c = chakraById.get(id)
+        if (!c) return null
+        const status = CHAKRA_STATUS[id]
+        return (
+          <button
+            key={id}
+            ref={(el) => { if (el) labelEls.set(id, el); else labelEls.delete(id) }}
+            className={'ck-label' + ' ' + status + (sel === id ? ' on' : '')}
+            style={{ ['--c' as string]: GROUP_COLOR[c.group] ?? '#ffb547', visibility: 'hidden' }}
+            data-testid={'chakra-label-' + id}
+            onClick={() => useStore.getState().select({ kind: 'chakra', id })}
+          >
+            <i />{chakraShort(c)}{status === 'partial' && <em>?</em>}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
