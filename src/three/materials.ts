@@ -14,6 +14,9 @@ export function createHoloMaterial(color = '#d9a88a', opacity = 0.3) {
       uFresnel: { value: 2.0 },
       uScan: { value: 0 },
       uDim: { value: 1 },
+      uClipY: { value: 99 },
+      uSolid: { value: 0 },
+      uFlat: { value: 0 },
     },
     vertexShader: /* glsl */ `
       varying vec3 vN; varying vec3 vV; varying vec3 vW;
@@ -23,9 +26,10 @@ export function createHoloMaterial(color = '#d9a88a', opacity = 0.3) {
         gl_Position = projectionMatrix * viewMatrix * w;
       }`,
     fragmentShader: /* glsl */ `
-      uniform vec3 uColor; uniform vec3 uRim; uniform float uOpacity; uniform float uFresnel; uniform float uDim; uniform float uScan; uniform float uTime;
+      uniform vec3 uColor; uniform vec3 uRim; uniform float uOpacity; uniform float uFresnel; uniform float uDim; uniform float uScan; uniform float uTime; uniform float uClipY; uniform float uSolid; uniform float uFlat;
       varying vec3 vN; varying vec3 vV; varying vec3 vW;
       void main(){
+        if (vW.y > uClipY) discard; // 我的視角: the head above the chin is removed so the eye can look down
         vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
         float f = pow(1.0 - clamp(abs(dot(n, normalize(vV))), 0.0, 1.0), uFresnel);
         vec3 L = normalize(vec3(0.35, 0.8, 0.6));
@@ -33,6 +37,8 @@ export function createHoloMaterial(color = '#d9a88a', opacity = 0.3) {
         float sweep = uScan * smoothstep(0.03, 0.0, abs(fract(vW.y * 0.3 - uTime * 0.08) - 0.5)) * 0.25;
         vec3 col = mix(uColor * ndl, uRim, f * 0.65) + sweep;
         float a = clamp(uOpacity * (0.42 + f * 1.1) + sweep * 0.3, 0.0, 0.92) * uDim;
+        a = mix(a, uOpacity * (0.85 + 0.15 * f), uFlat); // 我的視角 inner view: no grazing-angle build-up
+        a = mix(a, 0.97, uSolid);
         gl_FragColor = vec4(col, a);
         #include <colorspace_fragment>
       }`,

@@ -34,7 +34,14 @@ export interface BodyGeo {
   parts: Record<string, PartFacts>
   layers: Record<string, string[]>
   source?: string
+  self?: SelfGeo
 }
+export interface SelfLandmark { pos: V3; how: string; label: string; face: 'front' | 'back' | 'below' | 'side' }
+export interface SelfTarget {
+  kind: 'organ' | 'chakra'; target: V3; skin: V3; face: 'front' | 'back' | 'head' | 'below'; side: 'left' | 'right' | 'mid'
+  anchor: string; dyCm: number; dxCm: number; depthCm: number | null; dyCun?: number; dxCun?: number
+}
+export interface SelfGeo { eye: V3; eyeHow: string; clipY: number; landmarks: Record<string, SelfLandmark>; targets: Record<string, SelfTarget>; unit: Record<string, number> }
 
 const loaders: Record<Sex, () => Promise<{ default: unknown }>> = {
   m: () => import('./generated/body_m.json'),

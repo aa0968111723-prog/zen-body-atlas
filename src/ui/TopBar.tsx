@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Atom, BadgeCheck, HeartPulse, Info, Orbit, Search, Sparkles, X } from 'lucide-react'
+import { Atom, BadgeCheck, HeartPulse, Info, Orbit, Search, Sparkles, X, PersonStanding } from 'lucide-react'
 import { useStore, type Mode } from '../store'
 import { addPoints, search } from '../lib/search'
 import { pick } from '../lib/select'
@@ -9,6 +9,7 @@ import { startBodyLoad } from '../three/useBody'
 const MODES: { id: Mode; label: string; icon: React.ReactNode }[] = [
   { id: 'atlas', label: '圖譜', icon: <Orbit size={16} /> },
   { id: 'anim', label: '醫學動畫', icon: <HeartPulse size={16} /> },
+  { id: 'self', label: '我的視角', icon: <PersonStanding size={16} /> },
   { id: 'meditate', label: '禪定', icon: <Sparkles size={16} /> },
   { id: 'micro', label: '微觀', icon: <Atom size={16} /> },
 ]

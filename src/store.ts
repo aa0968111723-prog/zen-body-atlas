@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import type { Sex } from './data/body'
 
-export type Mode = 'atlas' | 'anim' | 'meditate' | 'micro'
+export type Mode = 'atlas' | 'anim' | 'self' | 'meditate' | 'micro'
 export type AnimKind = 'heart' | 'breath' | 'nerve'
 export type SelKind = 'organ' | 'part' | 'meridian' | 'chakra' | 'sanjiao' | 'point'
 export interface Selection { kind: SelKind; id: string; side?: 'L' | 'R' | 'M' }
@@ -57,6 +57,12 @@ interface State {
   animKind: AnimKind; animPlaying: boolean; animRate: number; animSlow: number; molOpen: string | null
   // micro
   microZ: number; microZView: number; microBranch: 'heart' | 'liver'; microAuto: boolean
+  // first-person (我的視角)
+  selfInner: boolean; selfLook: number
+  setSelf: (p: Partial<Pick<State, 'selfInner'>>) => void
+  /** switch between 我的視角 and 第三人稱 keeping the current target */
+  swapPerson: () => void
+  selfRecenter: () => void
   setMode: (m: Mode) => void
   setSex: (s: Sex) => void
   toggleLayer: (k: LayerKey) => void
@@ -102,7 +108,16 @@ export const useStore = create<State>((set, get) => ({
   medRunning: false, medOrder: 'practice', medStep: 30, medIndex: -1, medTotal: 0, medElapsed: 0, medBreath: 'off', medFocus: false, medChrome: true,
   animKind: 'heart', animPlaying: true, animRate: 75, animSlow: 1, molOpen: null,
   microZ: 0, microZView: 0, microBranch: 'heart', microAuto: false,
-  setMode: (mode) => set({ mode, selection: null, medRunning: false, medIndex: -1, medFocus: false, microAuto: false, sheet: mode === 'meditate' || mode === 'anim' ? 'half' : 'closed' }),
+  selfInner: true, selfLook: 0,
+  setSelf: (p) => set(p),
+  selfRecenter: () => set((s) => ({ selfLook: s.selfLook + 1 })),
+  swapPerson: () => {
+    const s = get()
+    const sel = s.selection && (s.selection.kind === 'organ' || s.selection.kind === 'chakra') ? s.selection : null
+    if (s.mode === 'self') { set({ mode: 'atlas', selection: sel, sheet: sel ? 'half' : s.sheet }); if (sel) get().requestView('focus'); else get().requestView('reset') }
+    else set({ mode: 'self', selection: sel, sheet: 'half', medRunning: false, medFocus: false, microAuto: false })
+  },
+  setMode: (mode) => set({ mode, selection: null, medRunning: false, medIndex: -1, medFocus: false, microAuto: false, sheet: mode === 'meditate' || mode === 'anim' || mode === 'self' ? 'half' : 'closed' }),
   setSex: (sex) => {
     if (sex === get().sex) return
     set({ sex, loaded: false, progress: 0 })

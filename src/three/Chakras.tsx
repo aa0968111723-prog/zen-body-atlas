@@ -145,7 +145,8 @@ export function Chakras() {
   const labels = useStore((s) => s.layers.labels)
   const mode = useStore((s) => s.mode)
   const selection = useStore((s) => s.selection)
-  if (!g || mode === 'micro' || (!show && mode !== 'meditate')) return null
+  const selfInner = useStore((s) => s.selfInner)
+  if (!g || mode === 'micro' || (mode === 'self' && !selfInner) || (!show && mode !== 'meditate' && mode !== 'self')) return null
   const C = g.chakras
   const col = (id: string) => GROUP_COLOR[chakraById.get(id)?.group ?? '地']
   const sel = selection?.kind === 'chakra' ? selection.id : null

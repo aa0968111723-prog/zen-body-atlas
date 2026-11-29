@@ -397,3 +397,43 @@ select { min-height: 40px; border: 1px solid var(--line); border-radius: var(--r
 /* meditation: a quiet always-available pause while the controls are hidden */
 .med-mini { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--line, #e2e8f0); background: rgba(255,255,255,.72); color: var(--ink-2, #475569); display: grid; place-items: center; opacity: .55; }
 .med-mini:hover, .med-mini:focus-visible { opacity: 1; }
+
+/* ------------------------------------------------------------------ 我的視角 (first person) */
+.self-hud { position: fixed; left: 12px; right: 12px; top: calc(var(--top) + 8px); display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none; z-index: 5; }
+@media (min-width: 768px) { .self-hud { right: calc(384px + 12px); } }
+.self-hud > span { background: rgba(255,255,255,.9); border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 12px; font: 600 13px/1.2 var(--font); color: var(--ink-2); }
+.self-hud .l, .self-hud .r { color: var(--pri); }
+.self-hud .m { display: inline-flex; align-items: center; gap: 8px; pointer-events: auto; }
+.self-hud .m button { min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font: 600 12px/1 var(--font); color: var(--ink); }
+.tag.self-dir { font: 700 13px/1.2 var(--font); color: var(--pri); background: rgba(255,255,255,.85); border: 1px solid #99f6e4; padding: 3px 8px; border-radius: 999px; }
+.tag.self-lm { font: 600 11px/1.2 var(--font); color: var(--ink-2); background: rgba(255,255,255,.88); border: 1px solid var(--line-2); padding: 2px 6px; border-radius: 6px; }
+.tag.self-lm.on { color: #fff; background: var(--pri); border-color: var(--pri); }
+.tag.self-target { font: 700 12px/1.25 var(--font); color: #9f1239; background: #fff1f2; border: 1px solid #fecdd3; padding: 3px 8px; border-radius: 8px; }
+.self-panel { display: grid; gap: 12px; }
+.self-head h2 { display: flex; align-items: center; gap: 6px; font: 700 18px/1.3 var(--font); margin: 0; }
+.self-head p { margin: 4px 0 0; color: var(--mut); font-size: 14px; line-height: 1.55; }
+.self-ctrl { display: grid; gap: 8px; }
+.self-ctrl .self-sw { display: flex; align-items: center; gap: 10px; min-height: var(--tap); font-size: 14px; }
+.self-ctrl .self-sw span { display: inline-flex; gap: 6px; align-items: center; }
+.self-ctrl .self-sw input { width: 40px; height: 22px; accent-color: var(--pri); }
+.self-panel .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.self-panel .row button, .to-self { min-height: var(--tap); padding: 0 14px; border-radius: var(--r1); border: 1px solid var(--line); background: var(--surface); font: 600 14px/1 var(--font); color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
+.self-panel .row button.pri { background: var(--pri); color: var(--pri-ink); border-color: var(--pri); }
+.self-panel .row button:disabled { opacity: .45; }
+.to-self { margin-bottom: 10px; width: 100%; justify-content: center; color: var(--pri); border-color: #99f6e4; background: #f0fdfa; }
+.self-panel .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.self-panel .chip { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font: 600 14px/1 var(--font); color: var(--ink-2); display: inline-flex; align-items: center; }
+.self-panel .chip.on { background: var(--pri); color: var(--pri-ink); border-color: var(--pri); }
+.self-panel .chip.off { color: var(--mut); border-style: dashed; background: var(--surface-2); font-weight: 500; }
+.self-panel h3.sub { margin: 4px 0 0; font: 700 13px/1.2 var(--font); color: var(--mut); }
+.self-steps { border: 1px solid var(--line-2); border-radius: var(--r2); padding: 12px; background: var(--surface); }
+.self-steps h3 { margin: 0 0 8px; font: 700 17px/1.3 var(--font); }
+.self-steps ol { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 10px; counter-reset: st; }
+.self-steps ol > li { counter-increment: st; position: relative; padding-left: 34px; }
+.self-steps ol > li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 12px; background: var(--pri-weak); color: var(--pri); font: 700 13px/24px var(--font); text-align: center; }
+.self-steps ol > li > b { font-size: 14px; }
+.self-steps ol > li > p { margin: 2px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.self-steps .note, .self-panel .note { font-size: 12px; color: var(--mut); line-height: 1.55; }
+.self-steps .note.warn { color: var(--warn); background: var(--warn-weak); padding: 6px 8px; border-radius: 6px; }
+@media (max-width: 767px) { .self-hud > span { font-size: 12px; padding: 5px 9px; } }
+@media (max-width: 767px) { .self-hud { top: calc(var(--top) + 40px); left: 8px; right: 8px; } }

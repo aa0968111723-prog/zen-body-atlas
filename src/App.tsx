@@ -12,7 +12,7 @@ import { About } from './ui/About'
 import { AccuracyPanel } from './ui/Accuracy'
 import { MoleculeViewer } from './ui/Molecule'
 import { Loader } from './ui/Loader'
-import { Disclaimer, HudFrame } from './ui/Hud'
+import { Disclaimer, HudFrame, SelfHud } from './ui/Hud'
 import { useStore } from './store'
 
 export default function App() {
@@ -35,6 +35,7 @@ export default function App() {
   useEffect(() => { document.documentElement.dataset.mode = mode }, [mode])
   const onDbl = (e: React.MouseEvent) => {
     const t = e.target as HTMLElement
+    if (t.tagName === 'CANVAS' && useStore.getState().mode === 'self') { useStore.getState().selfRecenter(); return }
     if (t.tagName !== 'CANVAS' || useStore.getState().mode !== 'atlas') return
     if (useStore.getState().hover) return
     useStore.getState().select(null)
@@ -46,6 +47,7 @@ export default function App() {
       <TagLayer />
       <ChakraLabels />
       <HudFrame />
+      <SelfHud />
       <TopBar />
       <Sheet />
       <ViewPad />

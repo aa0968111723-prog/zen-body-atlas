@@ -206,7 +206,7 @@ function PointCard({ id, side }: { id: string; side?: string }) {
 
 /* ------------------------------------------------------------------ chakras */
 const LV_CLASS: Record<string, string> = { 禪師開示: 'lv-a', 英論文: 'lv-b', 基金會整理: 'lv-c', 弟子轉述: 'lv-d', 本站對照: 'lv-e', 待確認: 'lv-gap' }
-function GuideList({ lines }: { lines: GuideLine[] }) {
+export function GuideList({ lines }: { lines: GuideLine[] }) {
   return (
     <ul className="guide">
       {lines.map((l, i) => {

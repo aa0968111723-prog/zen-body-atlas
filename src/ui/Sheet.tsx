@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { Layers3, List } from 'lucide-react'
+import { Eye, Layers3, List } from 'lucide-react'
 import { useStore, type SheetState } from '../store'
 import { LayerPanel } from './Layers'
 import { ListPanel } from './Lists'
 import { DetailCard } from './Cards'
 import { MeditationSettings } from './Meditation'
 import { AnimPanel } from './AnimPanel'
+import { SelfPanel } from './SelfPanel'
 import { partName, chakraById, meridianById, organById } from '../data'
 
 export function useIsMobile() {
@@ -71,11 +72,16 @@ export function Sheet() {
       {mobile && (
         <button className="grab sheet-handle" aria-expanded={state !== 'closed'} aria-label={state === 'closed' ? '展開面板' : state === 'half' ? '全開面板' : '收合面板'}
           onPointerDown={down} onPointerMove={move} onPointerUp={up} data-testid="sheet-grab">
-          <i />{state === 'closed' && <span className="peek">{title || (mode === 'meditate' ? '禪定設定' : mode === 'anim' ? '醫學動畫' : '圖層・清單')}</span>}
+          <i />{state === 'closed' && <span className="peek">{title || (mode === 'meditate' ? '禪定設定' : mode === 'anim' ? '醫學動畫' : mode === 'self' ? '我的視角・步驟' : '圖層・清單')}</span>}
         </button>
       )}
       <div className="sheet-body" onScroll={onScroll}>
-        {mode === 'meditate' ? <MeditationSettings /> : mode === 'anim' ? <AnimPanel /> : sel ? <DetailCard /> : (
+        {mode === 'meditate' ? <MeditationSettings /> : mode === 'anim' ? <AnimPanel /> : mode === 'self' ? <SelfPanel /> : sel ? (
+          <>
+            {(sel.kind === 'organ' || sel.kind === 'chakra') && <button className="to-self" onClick={() => useStore.getState().swapPerson()} data-testid="to-self"><Eye size={15} />用我的視角找這裡</button>}
+            <DetailCard />
+          </>
+        ) : (
           <>
             <div className="ptabs" role="tablist" aria-label="面板">
               <button role="tab" aria-selected={tab === 'layers'} className={tab === 'layers' ? 'on' : ''} onClick={() => { setTab('layers'); if (mobile && sheet === 'closed') setSheet('half') }} data-testid="tab-layers"><Layers3 size={16} />圖層</button>

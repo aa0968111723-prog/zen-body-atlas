@@ -45,7 +45,7 @@ function LayerMeshes({ sex, file, enabled }: { sex: Sex; file: MeshLayer; enable
     const list: Entry[] = []
     r.traverse((o) => {
       const m = o as THREE.Mesh
-      if (!m.isMesh) return
+      if (!m.isMesh || m.name === 'skin-depth') return
       const key = m.name || m.parent?.name || ''
       m.userData.key = key
       if (key === 'skin') {
@@ -92,10 +92,18 @@ function LayerMeshes({ sex, file, enabled }: { sex: Sex; file: MeshLayer; enable
     const zoneOrgans = zg ? new Set(zg.organs) : null
     const focusOthers = sel.size > 0 || !!zoneOrgans
     const busy = st.layers.m12 || st.layers.m8 || st.layers.points || st.selection?.kind === 'meridian' || st.selection?.kind === 'point'
+    const self = st.mode === 'self'
+    const inner = self && st.selfInner
+    const geo = useGeoStore.getState()[sex]
+    const clipY = self ? geo?.self?.clipY ?? 99 : 99
     if (skin.current) {
-      const { mesh, mat } = skin.current
-      mesh.visible = st.layers.skin || med
-      const target = (st.opacity.skin ?? 0.32) * (med ? 0.9 : busy ? 1.15 : focusOthers ? 0.7 : 1)
+      const { mesh, mat, pre } = skin.current
+      mesh.visible = st.layers.skin || med || self
+      pre.visible = !self
+      mat.uniforms.uClipY.value = clipY
+      mat.uniforms.uSolid.value = THREE.MathUtils.lerp(mat.uniforms.uSolid.value, self && !inner ? 1 : 0, 0.15)
+      mat.uniforms.uFlat.value = self && inner ? 1 : 0
+      const target = self ? (inner ? 0.16 : 0.6) : (st.opacity.skin ?? 0.32) * (med ? 0.9 : busy ? 1.15 : focusOthers ? 0.7 : 1)
       mat.uniforms.uOpacity.value = THREE.MathUtils.lerp(mat.uniforms.uOpacity.value, target, 0.1)
       mat.uniforms.uTime.value = t
       mat.uniforms.uScan.value = st.layers.anim && !med && !busy ? 1 : 0
@@ -109,13 +117,18 @@ function LayerMeshes({ sex, file, enabled }: { sex: Sex; file: MeshLayer; enable
     const animFocus = am ? (st.animKind === 'heart' ? new Set(['heart']) : st.animKind === 'breath' ? new Set(['left_lung', 'right_lung', 'diaphragm', 'trachea', 'bronchus_left', 'bronchus_right', 'bronchi']) : null) : null
     if (animFocus) for (const k of animFocus) sel.add(k)
     for (const e of entries.current) {
-      const on = (med || animMode ? e.layer === 'zang' || e.layer === 'fu' || e.layer === 'other' || (animMode && st.animKind === 'nerve' && e.layer === 'neuro') : st.layers[e.layer]) || sel.has(e.key)
+      const inside = e.layer === 'zang' || e.layer === 'fu' || e.layer === 'other'
+      const bone = e.layer === 'spine' || (e.layer === 'skeleton' && /^(rib\d|sternum|clavicle|hip|scapula)/.test(e.key))
+      const cy = geo?.parts[e.key]?.centroid[1] ?? 0
+      const on = self
+        ? cy < clipY && ((inner && (inside || bone || e.layer === 'repro')) || (inner && sel.has(e.key)))
+        : (med || animMode ? inside || (animMode && st.animKind === 'nerve' && e.layer === 'neuro') : st.layers[e.layer]) || sel.has(e.key)
       e.mesh.visible = on
       if (!on) continue
       const isSel = sel.has(e.key) || (zoneOrgans?.has(e.key) ?? false)
       const isHover = st.hover === e.key
       const layerOp = st.opacity[e.layer] ?? 1
-      const target = med || animMode ? (isSel ? 0.9 : animMode ? 0.22 : 0.14) : focusOthers && !isSel ? 0.16 : isSel ? Math.max(layerOp, 0.95) : layerOp
+      const target = self ? (isSel ? 0.95 : bone ? 0.28 : focusOthers ? 0.3 : 0.75) : med || animMode ? (isSel ? 0.9 : animMode ? 0.22 : 0.14) : focusOthers && !isSel ? 0.16 : isSel ? Math.max(layerOp, 0.95) : layerOp
       e.mat.opacity = THREE.MathUtils.lerp(e.mat.opacity, target, 0.12)
       e.mat.depthWrite = e.mat.opacity > 0.6
       e.mat.transparent = e.mat.opacity < 0.999
@@ -142,7 +155,7 @@ function LayerMeshes({ sex, file, enabled }: { sex: Sex; file: MeshLayer; enable
   const out = () => { useStore.getState().setHover(null); document.body.style.cursor = '' }
   const click = (e: ThreeEvent<MouseEvent>) => {
     const st = useStore.getState()
-    if (st.mode !== 'atlas' || e.delta > 8) return
+    if ((st.mode !== 'atlas' && st.mode !== 'self') || e.delta > 8) return
     e.stopPropagation()
     const key = (e.object as THREE.Mesh).userData.key as string
     const o = organByMesh.get(key)
@@ -157,7 +170,7 @@ export function Body() {
   const layers = useStore((s) => s.layers)
   const mode = useStore((s) => s.mode)
   const sel = useStore((s) => s.selection)
-  const want = (f: MeshLayer) => f === 'core' || layers[f as LayerKey] || (f === 'neuro' && (sel?.kind === 'chakra' || mode === 'meditate' || mode === 'anim')) || (f === 'vessels' && mode === 'anim') || false
+  const want = (f: MeshLayer) => f === 'core' || layers[f as LayerKey] || (f === 'neuro' && (sel?.kind === 'chakra' || mode === 'meditate' || mode === 'anim')) || (f === 'vessels' && mode === 'anim') || (mode === 'self' && (f === 'spine' || f === 'skeleton' || f === 'repro')) || false
   useEffect(() => {
     // selecting a structure that lives in an optional layer file switches that layer on
     if (!sel || (sel.kind !== 'part' && sel.kind !== 'organ')) return

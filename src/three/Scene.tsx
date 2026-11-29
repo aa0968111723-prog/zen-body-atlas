@@ -14,6 +14,7 @@ import { DebugHook } from './DebugHook'
 import { TagProjector } from './Tag'
 import { useGeo } from '../data/body'
 import { AnimClock } from './AnimClock'
+import { SelfView } from './SelfView'
 
 const MicroScene = lazy(() => import('./micro/MicroScene'))
 
@@ -75,13 +76,13 @@ export function Scene() {
       <Studio />
       {mode !== 'micro' ? (
         <>
-          <Stage />
+          {mode !== 'self' && <Stage />}
           <Body />
           <SpineExtras />
           <Meridians />
           <Chakras />
           <Sanjiao />
-          <CameraRig />
+          {mode === 'self' ? <SelfView /> : <CameraRig />}
         </>
       ) : (
         <Suspense fallback={null}>

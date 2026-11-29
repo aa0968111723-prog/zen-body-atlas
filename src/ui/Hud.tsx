@@ -27,6 +27,19 @@ export function HudFrame() {
     </div>
   )
 }
+export function SelfHud() {
+  const mode = useStore((s) => s.mode)
+  const inner = useStore((s) => s.selfInner)
+  const swap = useStore((s) => s.swapPerson)
+  if (mode !== 'self') return null
+  return (
+    <div className="self-hud" data-testid="self-hud">
+      <span className="l">← 我的左</span>
+      <span className="m">第一人稱・{inner ? '內視' : '外觀'}<button onClick={swap} data-testid="self-hud-third">第三人稱</button></span>
+      <span className="r">我的右 →</span>
+    </div>
+  )
+}
 export function Disclaimer() {
   return <footer className="disclaimer" data-testid="disclaimer">學習用，非醫療建議<span>・For learning only, not medical advice</span></footer>
 }
