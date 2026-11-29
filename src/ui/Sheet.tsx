@@ -44,6 +44,9 @@ export function Sheet() {
   const ref = useRef<HTMLElement>(null)
   const drag = useRef<{ y: number; t: number; h: number } | null>(null)
   const [dy, setDy] = useState(0)
+  const body = useRef<HTMLDivElement>(null)
+  // a new selection always starts at the top of its card (the list may have been scrolled far down)
+  useEffect(() => { if (sel) body.current?.scrollTo({ top: 0 }) }, [sel])
   if (mode === 'micro' || (mode === 'meditate' && medFocus)) return null
   const state: SheetState = mobile ? sheet : 'full'
   const down = (e: React.PointerEvent) => {
@@ -75,7 +78,7 @@ export function Sheet() {
           <i />{state === 'closed' && <span className="peek">{title || (mode === 'meditate' ? '禪定設定' : mode === 'anim' ? '醫學動畫' : mode === 'self' ? '我的視角・步驟' : '圖層・清單')}</span>}
         </button>
       )}
-      <div className="sheet-body" onScroll={onScroll}>
+      <div className="sheet-body" ref={body} onScroll={onScroll}>
         {mode === 'meditate' ? <MeditationSettings /> : mode === 'anim' ? <AnimPanel /> : mode === 'self' ? <SelfPanel /> : sel ? (
           <>
             {(sel.kind === 'organ' || sel.kind === 'chakra') && <button className="to-self" onClick={() => useStore.getState().swapPerson()} data-testid="to-self"><Eye size={15} />用我的視角找這裡</button>}

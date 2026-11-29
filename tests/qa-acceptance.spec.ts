@@ -90,7 +90,7 @@ test('AC-SPN / AC-NER: spine + nerve layers in UI and scene; 26 standard segment
   for (const k of ['skin', 'zang', 'fu', 'other', 'm12', 'm8', 'chakras', 'sanjiao', 'labels', 'spine', 'neuro', 'points']) await expect(page.getByTestId('layer-' + k)).toBeVisible()
   await layer(page, 'spine', true)
   await layer(page, 'neuro', true)
-  await expect.poll(() => meshNames(page).then((n) => STD26.every((v) => n.includes(v))), { timeout: 30_000 }).toBe(true)
+  await expect.poll(() => meshNames(page).then((n) => STD26.every((v) => n.includes(v)) && n.includes('spinal_cord')), { timeout: 30_000 }).toBe(true)
   const m = await meshNames(page)
   const spine = m.filter((n) => /^(vert_|sacrum|coccyx)/.test(n))
   fs.writeFileSync(path.join(RAW, `${tag(page)}-spine-neuro-ui.json`), JSON.stringify({ spine, neuro: m.filter((n) => /cord|nerve|brain|cerebell|pons|medulla/.test(n)) }, null, 2))
