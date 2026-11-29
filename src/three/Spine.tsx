@@ -6,6 +6,7 @@ import { Tag } from './Tag'
 import { useGeo, type BodyGeo } from '../data/body'
 import { useStore } from '../store'
 import type { V3 } from '../data'
+import { animClock, NERVE_CYCLE } from '../lib/physio'
 
 const SHOW_LEVEL = new Set(['C1', 'C7', 'T1', 'T6', 'T12', 'L1', 'L5'])
 
@@ -45,10 +46,12 @@ function Impulse({ curve }: { curve: THREE.Curve<THREE.Vector3> }) {
   useFrame(({ clock }) => {
     const m = ref.current
     if (!m) return
-    const on = useStore.getState().layers.anim
+    const st = useStore.getState()
+    const am = st.mode === 'anim'
+    const on = am ? st.animKind === 'nerve' : st.layers.anim
     m.visible = on
     if (!on) return
-    const t = (clock.getElapsedTime() * 0.35) % 1
+    const t = am ? Math.min(1, (animClock.t % NERVE_CYCLE) / (NERVE_CYCLE * 0.8)) : (clock.getElapsedTime() * 0.35) % 1
     curve.getPointAt(t, m.position)
     m.scale.setScalar(1 + 0.3 * Math.sin(clock.getElapsedTime() * 12))
   })
@@ -109,12 +112,14 @@ export function SpineExtras() {
   const neuro = useStore((s) => s.layers.neuro)
   const labels = useStore((s) => s.layers.labels)
   const mode = useStore((s) => s.mode)
-  if (!g || mode !== 'atlas') return null
+  const animNerve = useStore((s) => s.mode === 'anim' && s.animKind === 'nerve')
+  if (!g || (mode !== 'atlas' && !animNerve)) return null
+  const showNeuro = neuro || animNerve
   return (
     <group name="spine-extras">
-      {neuro && g.spine.cordPath && <DerivedCord path={g.spine.cordPath} />}
-      {neuro && !g.spine.cordPath && <MeshCordImpulse g={g} />}
-      {neuro && <Nerves g={g} />}
+      {showNeuro && g.spine.cordPath && <DerivedCord path={g.spine.cordPath} />}
+      {showNeuro && !g.spine.cordPath && <MeshCordImpulse g={g} />}
+      {showNeuro && <Nerves g={g} />}
       {spine && labels && <LevelTags g={g} />}
     </group>
   )

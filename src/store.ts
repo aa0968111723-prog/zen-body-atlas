@@ -1,7 +1,8 @@
 import { create } from 'zustand'
 import type { Sex } from './data/body'
 
-export type Mode = 'atlas' | 'meditate' | 'micro'
+export type Mode = 'atlas' | 'anim' | 'meditate' | 'micro'
+export type AnimKind = 'heart' | 'breath' | 'nerve'
 export type SelKind = 'organ' | 'part' | 'meridian' | 'chakra' | 'sanjiao' | 'point'
 export interface Selection { kind: SelKind; id: string; side?: 'L' | 'R' | 'M' }
 export type ViewName = 'front' | 'back' | 'left' | 'right' | 'reset' | 'focus'
@@ -52,6 +53,8 @@ interface State {
   // meditation
   medRunning: boolean; medOrder: 'practice' | 'keyuan' | 'lo'; medStep: number; medIndex: number
   medTotal: number; medElapsed: number; medBreath: Breath; medFocus: boolean; medChrome: boolean
+  // medical animation
+  animKind: AnimKind; animPlaying: boolean; animRate: number; animSlow: number; molOpen: string | null
   // micro
   microZ: number; microZView: number; microBranch: 'heart' | 'liver'; microAuto: boolean
   setMode: (m: Mode) => void
@@ -73,6 +76,7 @@ interface State {
   setLoad: (p: Partial<Pick<State, 'loaded' | 'progress' | 'loadError'>>) => void
   setMed: (p: Partial<Pick<State, 'medRunning' | 'medOrder' | 'medStep' | 'medIndex' | 'medTotal' | 'medElapsed' | 'medBreath' | 'medFocus' | 'medChrome'>>) => void
   setMicro: (p: Partial<Pick<State, 'microZ' | 'microZView' | 'microBranch' | 'microAuto'>>) => void
+  setAnim: (p: Partial<Pick<State, 'animKind' | 'animPlaying' | 'animRate' | 'animSlow' | 'molOpen'>>) => void
 }
 
 /** chakras that have no sourced position: card opens, camera does not fly */
@@ -96,8 +100,9 @@ export const useStore = create<State>((set, get) => ({
   progress: 0,
   loadError: null,
   medRunning: false, medOrder: 'practice', medStep: 30, medIndex: -1, medTotal: 0, medElapsed: 0, medBreath: 'off', medFocus: false, medChrome: true,
+  animKind: 'heart', animPlaying: true, animRate: 75, animSlow: 1, molOpen: null,
   microZ: 0, microZView: 0, microBranch: 'heart', microAuto: false,
-  setMode: (mode) => set({ mode, selection: null, medRunning: false, medIndex: -1, medFocus: false, microAuto: false, sheet: mode === 'meditate' ? 'half' : 'closed' }),
+  setMode: (mode) => set({ mode, selection: null, medRunning: false, medIndex: -1, medFocus: false, microAuto: false, sheet: mode === 'meditate' || mode === 'anim' ? 'half' : 'closed' }),
   setSex: (sex) => {
     if (sex === get().sex) return
     set({ sex, loaded: false, progress: 0 })
@@ -133,4 +138,5 @@ export const useStore = create<State>((set, get) => ({
   setLoad: (p) => set(p),
   setMed: (p) => set(p),
   setMicro: (p) => set(p),
+  setAnim: (p) => set(p),
 }))

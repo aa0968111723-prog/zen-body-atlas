@@ -13,6 +13,7 @@ import { useStore } from '../store'
 import { DebugHook } from './DebugHook'
 import { TagProjector } from './Tag'
 import { useGeo } from '../data/body'
+import { AnimClock } from './AnimClock'
 
 const MicroScene = lazy(() => import('./micro/MicroScene'))
 
@@ -70,6 +71,7 @@ export function Scene() {
       <AdaptiveDpr pixelated={false} />
       <DebugHook />
       <TagProjector />
+      <AnimClock />
       <Studio />
       {mode !== 'micro' ? (
         <>

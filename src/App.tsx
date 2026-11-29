@@ -1,16 +1,16 @@
 import { useEffect } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
 import { Scene } from './three/Scene'
 import { ChakraLabels } from './ui/ChakraLabels'
 import { TagLayer } from './three/Tag'
 import { startBodyLoad } from './three/useBody'
 import { TopBar } from './ui/TopBar'
-import { Panel } from './ui/Panel'
-import { InfoCard } from './ui/InfoCard'
+import { Sheet } from './ui/Sheet'
 import { ViewPad } from './ui/ViewPad'
-import { MeditationPanel, MeditationRunner } from './ui/Meditation'
+import { MeditationFocus, MeditationRunner } from './ui/Meditation'
 import { MicroHud } from './ui/MicroHud'
 import { About } from './ui/About'
+import { AccuracyPanel } from './ui/Accuracy'
+import { MoleculeViewer } from './ui/Molecule'
 import { Loader } from './ui/Loader'
 import { Disclaimer, HudFrame } from './ui/Hud'
 import { useStore } from './store'
@@ -18,35 +18,43 @@ import { useStore } from './store'
 export default function App() {
   const mode = useStore((s) => s.mode)
   const sel = useStore((s) => s.selection)
-  useEffect(() => { startBodyLoad() }, [])
+  const sex = useStore((s) => s.sex)
+  useEffect(() => { startBodyLoad(useStore.getState().sex) }, [])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { useStore.getState().select(null); useStore.getState().setAbout(false) }
+      if (e.key !== 'Escape') return
+      const st = useStore.getState()
+      if (st.mode === 'meditate' && st.medFocus) return // handled by the focus overlay (two-step)
+      if (st.aboutOpen || st.accuracyOpen || st.molOpen) return
+      if (st.selection) st.select(null)
+      else if (st.sheet !== 'closed') st.setSheet('closed')
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
   useEffect(() => { document.documentElement.dataset.mode = mode }, [mode])
+  const onDbl = (e: React.MouseEvent) => {
+    const t = e.target as HTMLElement
+    if (t.tagName !== 'CANVAS' || useStore.getState().mode !== 'atlas') return
+    if (useStore.getState().hover) return
+    useStore.getState().select(null)
+    useStore.getState().requestView('reset')
+  }
   return (
-    <div className={'app mode-' + mode + (sel ? ' has-sel' : '')}>
+    <div className={'app mode-' + mode + ' sex-' + sex + (sel ? ' has-sel' : '')} onDoubleClick={onDbl}>
       <Scene />
       <TagLayer />
       <ChakraLabels />
       <HudFrame />
       <TopBar />
-      {mode === 'atlas' && <Panel />}
-      <AnimatePresence mode="wait">
-        {sel && mode === 'atlas' && (
-          <motion.div key={sel.kind + sel.id} className="card-wrap" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} transition={{ duration: 0.22 }}>
-            <InfoCard />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Sheet />
       <ViewPad />
-      <MeditationPanel />
+      <MeditationFocus />
       <MeditationRunner />
       <MicroHud />
       <About />
+      <AccuracyPanel />
+      <MoleculeViewer />
       <Loader />
       <Disclaimer />
     </div>

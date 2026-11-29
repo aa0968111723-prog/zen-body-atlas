@@ -64,7 +64,7 @@ export const TISSUE: Record<string, { c: string; k?: Parameters<typeof createOrg
   // neuro
   pineal: { c: '#7c5cd6', k: 'gland' }, pituitary: { c: '#d9468f', k: 'gland' }, hypothalamus: { c: '#e6893a', k: 'gland' }, third_ventricle: { c: '#2fa4c9', k: 'disc' },
   lateral_ventricle_left: { c: '#5bb8d8', k: 'disc' }, lateral_ventricle_right: { c: '#5bb8d8', k: 'disc' }, fourth_ventricle: { c: '#3a9cc2', k: 'disc' }, cerebral_aqueduct: { c: '#3a9cc2', k: 'disc' },
-  spinal_cord: { c: '#f0c24a', k: 'nerve' },
+  spinal_cord: { c: '#f0c24a', k: 'nerve' }, cerebellum: { c: '#d99a8f' }, midbrain: { c: '#e7b08f' }, pons: { c: '#e3a57f' }, medulla_oblongata: { c: '#dca27a' },
   // vessels / airway
   aorta: { c: '#c62828', k: 'artery' }, common_carotid_left: { c: '#c62828', k: 'artery' }, subclavian_left: { c: '#c62828', k: 'artery' }, pulmonary_trunk: { c: '#3557b7', k: 'vein' },
   superior_vena_cava: { c: '#23479b', k: 'vein' }, inferior_vena_cava: { c: '#23479b', k: 'vein' }, diaphragm: { c: '#b4604c' },

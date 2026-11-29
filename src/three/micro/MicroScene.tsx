@@ -5,8 +5,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { loadGLB } from '../loaders'
 import { useBodyGLTF } from '../useBody'
-import { createHoloMaterial } from '../materials'
-import { ORGAN_TINT } from '../Body'
+import { createHoloMaterial, tissueFor } from '../materials'
 import { labelTexture } from '../textures'
 import { useStore } from '../../store'
 import { D, stagesFor, Z_MAX } from './stages'
@@ -92,7 +91,7 @@ export default function MicroScene() {
   // stage objects built from GLBs
   const objs = useMemo(() => {
     if (!body || !models) return null
-    const holo = createHoloMaterial('#3ee0c8', 0.06)
+    const holo = createHoloMaterial('#d9a88a', 0.22)
     const bodyGroup = new THREE.Group()
     let organMesh: THREE.Object3D | null = null
     body.scene.updateMatrixWorld(true)
@@ -100,7 +99,7 @@ export default function MicroScene() {
       const m = o as THREE.Mesh
       if (!m.isMesh || m.name === 'skin-depth') return
       const key = m.userData.key ?? m.name
-      const tint = ORGAN_TINT[key] ? new THREE.Color(ORGAN_TINT[key]) : null
+      const tint = new THREE.Color(tissueFor(key).c)
       const mm = new THREE.Mesh(m.geometry, key === 'skin' ? holo : new THREE.MeshStandardMaterial({ color: tint ?? (m.material as THREE.MeshStandardMaterial).color?.clone() ?? new THREE.Color('#f88'), transparent: true, opacity: 0.85, emissive: new THREE.Color('#000') }))
       m.matrixWorld.decompose(mm.position, mm.quaternion, mm.scale)
       const want = branch === 'heart' ? 'heart' : 'liver'
@@ -115,8 +114,10 @@ export default function MicroScene() {
     })
     // body normalised to height 1 around (0,0.78,0.09)
     const bodyN = new THREE.Group()
-    bodyGroup.position.set(0, -0.78, -0.09)
-    const bodyS = new THREE.Group(); bodyS.scale.setScalar(1 / 1.72); bodyS.add(bodyGroup); bodyN.add(bodyS)
+    const bb = new THREE.Box3().setFromObject(bodyGroup)
+    const bc = bb.getCenter(new THREE.Vector3())
+    bodyGroup.position.set(-bc.x, -bc.y, -bc.z)
+    const bodyS = new THREE.Group(); bodyS.scale.setScalar(1 / Math.max(0.5, bb.max.y - bb.min.y)); bodyS.add(bodyGroup); bodyN.add(bodyS)
     const holder = new THREE.Group()
     holder.add(organMesh ?? new THREE.Mesh(new THREE.SphereGeometry(0.05)))
     const organN = normalize(holder, 1)
@@ -233,7 +234,7 @@ export default function MicroScene() {
     <>
       <ambientLight intensity={0.7} />
       <directionalLight position={[2, 3, 4]} intensity={2} />
-      <pointLight position={[-2, -1, 2]} intensity={1.2} color="#3ee0c8" />
+      <hemisphereLight args={["#ffffff", "#cbd5e1", 0.8]} />
       <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.5} rotateSpeed={0.6} target={[0, 0, 0]} makeDefault />
       {content.map((c, j) => (
         <group key={j} ref={(g) => { groups.current[j] = g; if (g) prepFade(g) }} name={'stage-' + stages[j].id}>

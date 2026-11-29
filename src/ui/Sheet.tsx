@@ -5,6 +5,7 @@ import { LayerPanel } from './Layers'
 import { ListPanel } from './Lists'
 import { DetailCard } from './Cards'
 import { MeditationSettings } from './Meditation'
+import { AnimPanel } from './AnimPanel'
 import { partName, chakraById, meridianById, organById } from '../data'
 
 export function useIsMobile() {
@@ -70,11 +71,11 @@ export function Sheet() {
       {mobile && (
         <button className="grab" aria-expanded={state !== 'closed'} aria-label={state === 'closed' ? '展開面板' : state === 'half' ? '全開面板' : '收合面板'}
           onPointerDown={down} onPointerMove={move} onPointerUp={up} data-testid="sheet-grab">
-          <i />{state === 'closed' && <span className="peek">{title || (mode === 'meditate' ? '禪定設定' : '圖層・清單')}</span>}
+          <i />{state === 'closed' && <span className="peek">{title || (mode === 'meditate' ? '禪定設定' : mode === 'anim' ? '醫學動畫' : '圖層・清單')}</span>}
         </button>
       )}
       <div className="sheet-body" onScroll={onScroll}>
-        {mode === 'meditate' ? <MeditationSettings /> : sel ? <DetailCard /> : (
+        {mode === 'meditate' ? <MeditationSettings /> : mode === 'anim' ? <AnimPanel /> : sel ? <DetailCard /> : (
           <>
             <div className="ptabs" role="tablist" aria-label="面板">
               <button role="tab" aria-selected={tab === 'layers'} className={tab === 'layers' ? 'on' : ''} onClick={() => { setTab('layers'); if (mobile && sheet === 'closed') setSheet('half') }} data-testid="tab-layers"><Layers3 size={16} />圖層</button>

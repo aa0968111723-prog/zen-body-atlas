@@ -7,11 +7,12 @@ import { organById, organByMesh } from '../data'
 import { useStore, type LayerKey } from '../store'
 import { medSequence } from '../lib/meditation'
 import { useGeoStore, type Sex } from '../data/body'
+import { breathState, heartState, physioTime } from '../lib/physio'
 
 /** legacy export (micro scene tints its organ copies with these) */
 export const ORGAN_TINT: Record<string, string> = new Proxy({}, { get: (_t, k: string) => tissueFor(k).c }) as Record<string, string>
 
-interface Entry { mesh: THREE.Mesh; mat: THREE.MeshPhysicalMaterial; key: string; layer: LayerKey; base: THREE.Color; c: THREE.Vector3; anim: 'heart' | 'lung' | null }
+interface Entry { mesh: THREE.Mesh; mat: THREE.MeshPhysicalMaterial; key: string; layer: LayerKey; base: THREE.Color; c: THREE.Vector3; anim: 'heart' | 'lung' | 'diaphragm' | null }
 const ALL_LAYERS: MeshLayer[] = ['core', 'spine', 'neuro', 'vessels', 'repro', 'skeleton']
 
 function layerOf(key: string, file: MeshLayer): LayerKey {
@@ -54,6 +55,7 @@ function LayerMeshes({ sex, file, enabled }: { sex: Sex; file: MeshLayer; enable
         m.raycast = () => {}
         const pre = new THREE.Mesh(m.geometry, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: true, transparent: true }))
         pre.renderOrder = 1
+        pre.name = 'skin-depth'
         pre.raycast = () => {}
         m.add(pre)
         skin.current = { mesh: m, mat, pre }
@@ -67,7 +69,7 @@ function LayerMeshes({ sex, file, enabled }: { sex: Sex; file: MeshLayer; enable
       m.geometry.computeBoundingBox()
       const c = new THREE.Vector3()
       m.geometry.boundingBox?.getCenter(c)
-      const anim = key === 'heart' ? 'heart' : key.endsWith('_lung') ? 'lung' : null
+      const anim = key === 'heart' ? 'heart' : key.endsWith('_lung') ? 'lung' : key === 'diaphragm' ? 'diaphragm' : null
       list.push({ mesh: m, mat, key, layer: layerOf(key, file), base, c, anim })
     })
     entries.current = list
@@ -82,6 +84,7 @@ function LayerMeshes({ sex, file, enabled }: { sex: Sex; file: MeshLayer; enable
     const st = useStore.getState()
     const t = clock.getElapsedTime()
     const med = st.mode === 'meditate'
+    const animMode = st.mode === 'anim'
     const sel = selectedKeys()
     if (med && st.medIndex >= 0) for (const k of CHAKRA_MESH[medSequence(st.medOrder)[st.medIndex]] ?? []) sel.add(k)
     const zone = st.selection?.kind === 'sanjiao' ? st.selection.id : null
@@ -97,26 +100,35 @@ function LayerMeshes({ sex, file, enabled }: { sex: Sex; file: MeshLayer; enable
       mat.uniforms.uTime.value = t
       mat.uniforms.uScan.value = st.layers.anim && !med && !busy ? 1 : 0
     }
-    const beat = (() => { const ph = (t * 72 / 60) % 1; return Math.exp(-Math.pow((ph - 0.08) / 0.05, 2)) + 0.45 * Math.exp(-Math.pow((ph - 0.3) / 0.06, 2)) })()
-    const breath = 0.5 - 0.5 * Math.cos((t * 2 * Math.PI) / 5)
+    const am = st.mode === 'anim'
+    const pt = physioTime(t)
+    const heartOn = am ? st.animKind === 'heart' : st.layers.anim
+    const lungOn = am ? st.animKind === 'breath' : st.layers.anim
+    const vol = heartState(pt, am ? st.animRate : 75).vol
+    const breath = breathState(pt, am && st.animKind === 'breath' ? st.animRate : 12).v
+    const animFocus = am ? (st.animKind === 'heart' ? new Set(['heart']) : st.animKind === 'breath' ? new Set(['left_lung', 'right_lung', 'diaphragm', 'trachea', 'bronchus_left', 'bronchus_right', 'bronchi']) : null) : null
+    if (animFocus) for (const k of animFocus) sel.add(k)
     for (const e of entries.current) {
-      const on = (med ? e.layer === 'zang' || e.layer === 'fu' || e.layer === 'other' : st.layers[e.layer]) || sel.has(e.key)
+      const on = (med || animMode ? e.layer === 'zang' || e.layer === 'fu' || e.layer === 'other' || (animMode && st.animKind === 'nerve' && e.layer === 'neuro') : st.layers[e.layer]) || sel.has(e.key)
       e.mesh.visible = on
       if (!on) continue
       const isSel = sel.has(e.key) || (zoneOrgans?.has(e.key) ?? false)
       const isHover = st.hover === e.key
       const layerOp = st.opacity[e.layer] ?? 1
-      const target = med ? (isSel ? 0.85 : 0.14) : focusOthers && !isSel ? 0.16 : isSel ? Math.max(layerOp, 0.95) : layerOp
+      const target = med || animMode ? (isSel ? 0.9 : animMode ? 0.22 : 0.14) : focusOthers && !isSel ? 0.16 : isSel ? Math.max(layerOp, 0.95) : layerOp
       e.mat.opacity = THREE.MathUtils.lerp(e.mat.opacity, target, 0.12)
       e.mat.depthWrite = e.mat.opacity > 0.6
       e.mat.transparent = e.mat.opacity < 0.999
       const pulse = isSel ? 0.18 + 0.12 * Math.sin(t * 3.2) : isHover ? 0.14 : 0
       e.mat.emissive.copy(e.base).multiplyScalar(pulse)
-      let s = 1
-      if (st.layers.anim && e.anim === 'heart') s = 1 + 0.03 * beat
-      if (st.layers.anim && e.anim === 'lung') s = 1 + 0.022 * breath
+      // visual amplitudes are 示意 (not measured): heart volume proxy, lung expansion, diaphragm descent
+      let s = 1, dy = 0
+      if (heartOn && e.anim === 'heart') s = 0.955 + 0.045 * vol
+      if (lungOn && e.anim === 'lung') s = 1 + 0.03 * breath
+      if (lungOn && e.anim === 'diaphragm') dy = -0.012 * breath
       e.mesh.scale.setScalar(s)
       e.mesh.position.copy(e.c).multiplyScalar(1 - s)
+      e.mesh.position.y += dy
     }
   })
 
@@ -144,7 +156,7 @@ export function Body() {
   const layers = useStore((s) => s.layers)
   const mode = useStore((s) => s.mode)
   const sel = useStore((s) => s.selection)
-  const want = (f: MeshLayer) => f === 'core' || layers[f as LayerKey] || (f === 'neuro' && (sel?.kind === 'chakra' || mode === 'meditate')) || (f === 'spine' && sel?.kind === 'part' && /^(vert_|disc_|sacrum|coccyx)/.test(sel.id))
+  const want = (f: MeshLayer) => f === 'core' || layers[f as LayerKey] || (f === 'neuro' && (sel?.kind === 'chakra' || mode === 'meditate' || mode === 'anim')) || (f === 'vessels' && mode === 'anim') || (f === 'spine' && sel?.kind === 'part' && /^(vert_|disc_|sacrum|coccyx)/.test(sel.id))
   useEffect(() => {
     const st = useStore.getState()
     if (sel?.kind === 'part' && /^(vert_|disc_|sacrum|coccyx)/.test(sel.id) && !st.layers.spine) st.setLayer('spine', true)

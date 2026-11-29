@@ -53,13 +53,6 @@ interface Content {
   manifestSource: Record<string, string | string[]>
   central: Record<string, unknown>
 }
-  landmarks: Record<string, number>
-  organs: Record<string, OrganGeo>
-  deep: Record<string, V3>
-  chakras: Record<string, ChakraGeo>
-  sanjiao: { id: string; label: string; yMin: number; yMax: number }[]
-  meridians: MeridianGeo[]
-}
 export const content = contentJson as unknown as Content
 
 export const organById = new Map(content.organs.map((o) => [o.id, o]))
@@ -93,7 +86,7 @@ export function srcList(ids: string[] | undefined | null): SourceRef[] {
 export interface NaerHit { id: string; en: string; zh: string; field: string }
 export interface Card {
   la: string; en: string; zh: string; zhF?: string; enF?: string; naer: NaerHit[]; naerAgree: boolean; layer: string; loc: string
-  landmark?: string | null; nerve?: string; variant?: string | null; src: string[]
+  landmark?: string | null; nerve?: string; variant?: string | null; noteM?: string; src: string[]
 }
 export const cards = cardsJson as unknown as { cards: Record<string, Card>; sources: Record<string, SourceRef> }
 export interface GuideLine { t: string; s: string | null; lv: string }

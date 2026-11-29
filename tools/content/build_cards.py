@@ -122,6 +122,10 @@ S = {
  'tibia_left': ('Tibia', 'Tibia', ['tibia'], 'skeleton', '小腿內側承重骨。', ['os-8-4']), 'tibia_right': ('Tibia', 'Tibia', ['tibia'], 'skeleton', '小腿內側承重骨。', ['os-8-4']),
  'fibula_left': ('Fibula', 'Fibula', ['fibula'], 'skeleton', '小腿外側細骨。', ['os-8-4']), 'fibula_right': ('Fibula', 'Fibula', ['fibula'], 'skeleton', '小腿外側細骨。', ['os-8-4']),
  'bones_foot_left': ('Ossa pedis', 'Bones of foot', ['Ossa pedis', 'pes'], 'skeleton', '跗骨、蹠骨、趾骨。', ['os-8-4']), 'bones_foot_right': ('Ossa pedis', 'Bones of foot', ['Ossa pedis', 'pes'], 'skeleton', '跗骨、蹠骨、趾骨。', ['os-8-4']),
+ 'cerebellum': ('Cerebellum', 'Cerebellum', ['cerebellum', 'Cerebellum'], 'neuro', '位於顱後窩、大腦枕葉下方，經小腦腳連到腦幹；參與動作協調與平衡。', ['os-13-2', 'grays42']),
+ 'midbrain': ('Mesencephalon', 'Midbrain', ['midbrain', 'mesencephalon', 'Mesencephalon'], 'neuro', '腦幹最上段，介於間腦與橋腦之間；中腦導水管穿過其中。', ['os-13-2', 'grays42']),
+ 'pons': ('Pons', 'Pons', ['pons', 'Pons'], 'neuro', '腦幹中段，位於中腦與延腦之間、小腦前方。', ['os-13-2', 'grays42']),
+ 'medulla_oblongata': ('Medulla oblongata', 'Medulla oblongata', ['medulla oblongata', 'Medulla oblongata'], 'neuro', '腦幹最下段，在枕骨大孔處續為脊髓；含調節呼吸、心跳的中樞。', ['os-13-2', 'grays42']),
  'sacrum': ('Os sacrum', 'Sacrum', ['sacrum', 'Os sacrum'], 'spine', '五節薦椎癒合；髂後上棘約平 S2。', ['os-7-3', 'moore8']),
  'coccyx': ('Os coccygis', 'Coccyx', ['coccyx', 'Os coccygis', 'coccygeal bone'], 'spine', '3–5 節尾椎癒合，位於薦骨下端。', ['os-7-3']),
 }
@@ -135,7 +139,7 @@ ZH = dict(heart='心臟', liver='肝臟', spleen='脾臟', left_lung='左肺', r
   fallopian_tube_left='左輸卵管', fallopian_tube_right='右輸卵管', vagina='陰道', mammary_left='左乳房（乳腺）', mammary_right='右乳房（乳腺）', sternum='胸骨', skull='顱骨', mandible='下頜骨', clavicle_left='左鎖骨', clavicle_right='右鎖骨',
   scapula_left='左肩胛骨', scapula_right='右肩胛骨', humerus_left='左肱骨', humerus_right='右肱骨', radius_left='左橈骨', radius_right='右橈骨', ulna_left='左尺骨', ulna_right='右尺骨', bones_hand_left='左手骨', bones_hand_right='右手骨',
   ribs_left='左肋骨', ribs_right='右肋骨', hip_left='左髖骨', hip_right='右髖骨', hip_bones='髂骨（左右）', femur_left='左股骨', femur_right='右股骨', patella_left='左髕骨', patella_right='右髕骨', tibia_left='左脛骨', tibia_right='右脛骨',
-  fibula_left='左腓骨', fibula_right='右腓骨', bones_foot_left='左足骨', bones_foot_right='右足骨', sacrum='薦骨', coccyx='尾骨')
+  cerebellum='小腦', midbrain='中腦', pons='橋腦', medulla_oblongata='延腦（延髓）', fibula_left='左腓骨', fibula_right='右腓骨', bones_foot_left='左足骨', bones_foot_right='右足骨', sacrum='薦骨', coccyx='尾骨')
 VERT = {}
 LAND = {  # surface/level landmarks (Moore 8e Table 'vertebral levels'; Gray's 42e)
   'C2': '齒突與寰椎形成寰樞關節', 'C3': '舌骨約平 C3', 'C4': '甲狀軟骨上緣（頸總動脈分叉）約 C3–C4', 'C6': '環狀軟骨約平 C6（咽→食道、喉→氣管）',
@@ -174,6 +178,9 @@ for k, (la, en, names, layer, loc, src) in S.items():
     agree = any(core in h['zh'] or h['zh'].split('；')[0].strip('[]') in zh for h in med)
     cards[k] = dict(la=la, en=en, zh=zh, naer=med[:3], naerAgree=agree, layer=layer, loc=loc, src=src + ['ta2'] + (['naer'] if med else []))
 cards.update(VERT)
+cards['coccyx']['noteM'] = 'BodyParts3D 沒有尾骨網格：男性此件由 HRA VH_F 尾骨依薦骨尖→岬的軸線做相似變換轉移（跨體轉移，非男性實測）。'
+cards['disc_T12']['noteM'] = 'BodyParts3D 沒有 T12/L1 椎間盤網格：男性此件由 HRA VH_F 對應椎間盤依 T12→L1 椎體中心做相似變換轉移（跨體轉移）。'
+cards['spinal_cord']['loc'] = '自枕骨大孔起，成人脊髓圓錐約止於 L1–L2 椎間；以下為馬尾。男性：BodyParts3D 只有上頸段網格，其餘依椎管中心推導成細管；女性：HRA VH_F 有 C1–S4 分節網格（無 S5）。'
 for v in VERT.values(): v['naerAgree'] = any(h['zh'].split('；')[0] in v['zh'] for h in v['naer'])
 miss = [k for k, v in cards.items() if not v['naer']]
 print('NAER disagree:', [(k, v['zh'], [h['zh'] for h in v['naer']]) for k, v in cards.items() if v['naer'] and not v['naerAgree']])

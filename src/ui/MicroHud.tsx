@@ -63,6 +63,11 @@ export function MicroHud() {
                     : <span key={id} className="cite calc" title={src.title}>{id === 'calc' ? '本站計算' : src.title.slice(0, 28)}</span>
                 })}</span>
               </li>))}</ol>
+            {(lv.id === 'dna' || lv.id === 'nucleosome' || lv.id === 'protein') && (
+              <button className="ghost" onClick={() => useStore.getState().setAnim({ molOpen: lv.id === 'dna' ? '1BNA' : lv.id === 'nucleosome' ? '1AOI' : '4HHB' })} data-testid="micro-mol">
+                查看真實分子結構（PDB {lv.id === 'dna' ? '1BNA' : lv.id === 'nucleosome' ? '1AOI' : '4HHB'}）
+              </button>
+            )}
             <div className="imgs">
               {lv.images.map((im) => (
                 <figure key={im.src}>

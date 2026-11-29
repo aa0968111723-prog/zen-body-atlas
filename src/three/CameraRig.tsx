@@ -109,8 +109,28 @@ export function CameraRig() {
     const [x, y, z] = center(g)
     c.setLookAt(x, y + 0.02, z + baseDist * 0.92, x, y - (mobile ? 0.05 : 0), z, true)
   }, [mode, baseDist, g, mobile])
+  const animKind = useStore((s) => s.animKind)
+  useEffect(() => {
+    const c = ref.current
+    if (!c || mode !== 'anim' || !g) return
+    const lu = g.parts.left_lung, ru = g.parts.right_lung, h = g.parts.heart
+    const lift = mobile ? 0.12 : 0
+    if (animKind === 'heart' && h) {
+      const t: V3 = [(h.min[0] + h.max[0]) / 2, (h.min[1] + h.max[1]) / 2, (h.min[2] + h.max[2]) / 2]
+      const d = portrait ? 1.1 : 0.8
+      c.setLookAt(t[0] + d * 0.3, t[1] + 0.05, t[2] + d, t[0], t[1] - lift * 0.5, t[2], true)
+    } else if (animKind === 'breath' && lu && ru) {
+      const t: V3 = [g.midlineX, (Math.min(lu.min[1], ru.min[1]) + Math.max(lu.max[1], ru.max[1])) / 2, 0.08]
+      const d = portrait ? 1.7 : 1.25
+      c.setLookAt(t[0] + d * 0.25, t[1] + 0.05, t[2] + d, t[0], t[1] - lift * 0.6, t[2], true)
+    } else {
+      const [x, y, z] = center(g)
+      const d = portrait ? 3.2 : 2.4
+      c.setLookAt(x - d * 0.35, y + 0.2, z - d, x, y + 0.15 - lift, z, true)
+    }
+  }, [mode, animKind, g, mobile, portrait])
   useAcu((s) => s.data)
   return (
-    <CameraControls ref={ref} makeDefault minDistance={0.22} maxDistance={7} smoothTime={0.45} draggingSmoothTime={0.12} dollySpeed={0.6} enabled={mode === 'atlas'} />
+    <CameraControls ref={ref} makeDefault minDistance={0.22} maxDistance={7} smoothTime={0.45} draggingSmoothTime={0.12} dollySpeed={0.6} enabled={mode === 'atlas' || mode === 'anim'} />
   )
 }

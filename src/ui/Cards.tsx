@@ -101,6 +101,7 @@ function PartCard({ id }: { id: string }) {
       {c.landmark && <Row k="體表／椎級標誌" v={c.landmark} />}
       {c.nerve && <Row k="脊神經" v={c.nerve} />}
       {c.variant && <p className="note warn">{c.variant}</p>}
+      {sex === 'm' && c.noteM && <p className="note warn" data-testid="transfer-note">{c.noteM}</p>}
       {vert && spinous && <Row k="本模型" v={`棘突皮膚點 y=${spinous[1].toFixed(3)} m（${sex === 'm' ? '男' : '女'}）`} />}
       {!vert && <Levels name={id} />}
       {id === 'spinal_cord' && sex === 'm' && <p className="note">BodyParts3D 只有上頸段脊髓網格；黃色細管為依椎管中心推導、止於 L1/L2 的示意（Gray's 42e）。</p>}
