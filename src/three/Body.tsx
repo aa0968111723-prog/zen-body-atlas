@@ -8,6 +8,15 @@ import { useStore } from '../store'
 
 interface OrganEntry { mesh: THREE.Mesh; mat: THREE.MeshStandardMaterial; base: THREE.Color; group: string; key: string }
 
+/** Display tints (sRGB) – richer than the pale source colours so glowing chakras stay readable. */
+export const ORGAN_TINT: Record<string, string> = {
+  heart: '#e0384f', liver: '#9c3a2e', spleen: '#8e3458', right_lung: '#e59bb0', left_lung: '#e59bb0',
+  left_kidney: '#b2463a', right_kidney: '#b2463a', gallbladder: '#4d9e55', stomach: '#d9806a',
+  small_intestine: '#d79a6a', large_intestine: '#b9845a', bladder: '#d9b25e', brain: '#e7b2b8',
+  pancreas: '#e2ae6a', left_adrenal: '#e6c55a', right_adrenal: '#e6c55a', thymus: '#d79bb0',
+  esophagus: '#c8706a', trachea: '#9fd3e0', appendix: '#c58f60', prostate: '#c77a8a',
+}
+
 export function Body() {
   const gltf = useBodyGLTF()
   const layers = useStore((s) => s.layers)
@@ -53,7 +62,7 @@ export function Body() {
         return
       }
       const src = m.material as THREE.MeshStandardMaterial
-      const base = (src.color ?? new THREE.Color('#ff8888')).clone()
+      const base = ORGAN_TINT[name] ? new THREE.Color(ORGAN_TINT[name]) : (src.color ?? new THREE.Color('#ff8888')).clone()
       const mat = createOrganMaterial(base)
       m.material = mat
       m.renderOrder = 0
@@ -79,7 +88,8 @@ export function Body() {
     const t = clock.getElapsedTime()
     holo.uniforms.uTime.value = t
     const med = mode === 'meditate'
-    holo.uniforms.uDim.value = THREE.MathUtils.lerp(holo.uniforms.uDim.value, med ? 0.55 : 1, 0.05)
+    const busy = layers.m12 || layers.m8 || selection?.kind === 'meridian' || !!selOrganMesh
+    holo.uniforms.uDim.value = THREE.MathUtils.lerp(holo.uniforms.uDim.value, med ? 0.55 : busy ? 0.5 : 1, 0.06)
     holo.uniforms.uScan.value = med ? 0 : 1
     for (const o of organs.current) {
       const isSel = selOrganMesh && pairMatch(selOrganMesh, o.key)

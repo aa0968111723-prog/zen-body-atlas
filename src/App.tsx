@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Scene } from './three/Scene'
 import { ChakraLabels } from './ui/ChakraLabels'
+import { TagLayer } from './three/Tag'
 import { startBodyLoad } from './three/useBody'
 import { TopBar } from './ui/TopBar'
 import { Panel } from './ui/Panel'
@@ -29,11 +30,12 @@ export default function App() {
   return (
     <div className={'app mode-' + mode + (sel ? ' has-sel' : '')}>
       <Scene />
+      <TagLayer />
       <ChakraLabels />
       <HudFrame />
       <TopBar />
       {mode === 'atlas' && <Panel />}
-      <AnimatePresence>
+      <AnimatePresence mode="wait">
         {sel && mode === 'atlas' && (
           <motion.div key={sel.kind + sel.id} className="card-wrap" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} transition={{ duration: 0.22 }}>
             <InfoCard />

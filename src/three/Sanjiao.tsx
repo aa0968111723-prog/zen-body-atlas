@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import * as THREE from 'three'
-import { Html } from '@react-three/drei'
+import { Tag } from './Tag'
 import { geo } from '../data'
 import { useStore } from '../store'
 
@@ -34,9 +34,7 @@ export function Sanjiao() {
             <mesh position={[0, h / 2, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[0.2, 0.135, 1]} material={edge} renderOrder={6} raycast={() => null}>
               <ringGeometry args={[0.985, 1, 64]} />
             </mesh>
-            <Html position={[-0.27, 0, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
-              <div className="zone-tag" style={{ borderColor: COL[z.id], color: COL[z.id] }}>{z.label}</div>
-            </Html>
+            <Tag position={[-0.27, 0, 0]} className="zone-tag" text={z.label} color={COL[z.id]} />
           </group>
         )
       })}

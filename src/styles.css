@@ -149,6 +149,8 @@ small.st.unconfirmed { color: var(--mut); border-style: dashed; }
 .disclaimer span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; opacity: 0.8; }
 
 /* 3D-attached labels */
+.tag-layer { position: absolute; inset: 0; pointer-events: none; z-index: 4; overflow: hidden; }
+.tag-layer .tag { position: absolute; left: 0; top: 0; will-change: transform; }
 .ck-layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
 .ck-layer .ck-label { position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer; will-change: transform; }
 .ck-label { --c: #ffb547; display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 7px; font-size: 12.5px; letter-spacing: 0.08em; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); background: rgba(3, 12, 16, 0.72); color: var(--ink); white-space: nowrap; backdrop-filter: blur(4px); }
@@ -156,11 +158,11 @@ small.st.unconfirmed { color: var(--mut); border-style: dashed; }
 .ck-label.partial i { background: transparent; border: 1.5px dashed var(--c); box-shadow: none; }
 .ck-label em { font-style: normal; color: var(--c); font-size: 11px; }
 .ck-label.on { background: color-mix(in srgb, var(--c) 28%, rgba(3, 12, 16, 0.8)); border-color: var(--c); }
-.pt-label { font-size: 11px; padding: 1px 6px; border-radius: 5px; background: rgba(3, 12, 16, 0.78); border: 1px solid var(--line); white-space: nowrap; transform: translate(0, -14px); }
+.pt-label { font-size: 11px; padding: 1px 6px; border-radius: 5px; background: rgba(3, 12, 16, 0.78); border: 1px solid var(--line); white-space: nowrap; }
 .pt-label span { font-family: var(--mono); color: var(--mut); margin-left: 4px; font-size: 9.5px; }
 .depth-tag, .zone-tag { font-size: 11px; padding: 1px 7px; border-radius: 5px; background: rgba(3, 12, 16, 0.8); border: 1px solid rgba(255, 242, 200, 0.5); color: #fff2c8; white-space: nowrap; }
 .zone-tag { font-size: 12px; letter-spacing: 0.14em; }
-.ruler-tag { font: 9.5px var(--mono); color: var(--mut); transform: translateX(-22px); white-space: nowrap; }
+.ruler-tag { font: 9.5px var(--mono); color: var(--mut); white-space: nowrap; }
 
 /* ---------- meditation ---------- */
 .med-focus { position: fixed; left: 50%; top: 78px; transform: translateX(-50%); text-align: center; z-index: 30; pointer-events: none; min-width: 240px; }
@@ -276,6 +278,10 @@ td:first-child { word-break: break-all; min-width: 140px; }
   .row { padding: 8px 9px; }
 
   .card-wrap { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 56vh; z-index: 45; }
+  .card-wrap .card { background: rgba(4, 14, 19, 0.94); }
+  .app.has-sel .panel { opacity: 0; pointer-events: none; }
+  .app:has(.panel.open) .ck-layer, .app:has(.panel.open) .tag-layer { visibility: hidden; }
+  .app:has(.panel.open) .ck-layer *, .app:has(.panel.open) .tag-layer * { visibility: hidden !important; }
   .card-head h2 { font-size: 20px; }
   .viewpad { left: auto; right: 8px; top: 84px; bottom: auto; transform: none; flex-direction: column; }
   .viewpad button { width: 34px; height: 34px; }

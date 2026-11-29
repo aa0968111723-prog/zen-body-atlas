@@ -19,7 +19,7 @@ function frameFor(): { pos: V3; target: V3 } | null {
       return { target: v, pos: [v[0] + 0.15, v[1] + 0.04, v[2] + 0.5] }
     }
     const size = Math.max(g.max[0] - g.min[0], g.max[1] - g.min[1], g.max[2] - g.min[2])
-    const d = Math.max(0.45, size * 3.2)
+    const d = Math.max(0.85, size * 4.6)
     const t = g.center
     return { target: t, pos: [t[0] + d * 0.25, t[1] + d * 0.12, t[2] + d] }
   }

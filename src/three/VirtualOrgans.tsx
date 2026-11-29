@@ -1,4 +1,4 @@
-import { Html } from '@react-three/drei'
+import { Tag } from './Tag'
 import { geo, type V3 } from '../data'
 import { useStore } from '../store'
 import { dashedRingTexture } from './textures'
@@ -18,9 +18,7 @@ export function VirtualOrgans() {
   return (
     <group position={p}>
       <sprite material={mat} scale={[0.045, 0.045, 1]} renderOrder={12} />
-      <Html position={[0.07, 0.02, 0]} center style={{ pointerEvents: 'none' }}>
-        <div className="depth-tag">示意點・模型無此網格</div>
-      </Html>
+      <Tag position={[0.07, 0.02, 0]} className="depth-tag" text="示意點・模型無此網格" />
     </group>
   )
 }

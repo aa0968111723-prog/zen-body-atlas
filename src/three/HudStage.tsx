@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import { Html, Line } from '@react-three/drei'
+import { Line } from '@react-three/drei'
+import { Tag } from './Tag'
 import { useFrame } from '@react-three/fiber'
 import { useStore } from '../store'
 
@@ -10,6 +11,7 @@ export function HudStage() {
   const mode = useStore((s) => s.mode)
   const ringGroup = useRef<THREE.Group>(null)
   const scan = useRef<THREE.Mesh>(null)
+  const ruler = useRef<THREE.Group>(null)
   const ticks = useMemo(() => {
     const out: [number, number, number][][] = []
     for (let i = 0; i < 72; i++) {
@@ -23,8 +25,14 @@ export function HudStage() {
     () => new THREE.MeshBasicMaterial({ color: '#3ee0c8', transparent: true, opacity: 0.05, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }),
     [],
   )
-  useFrame(({ clock }) => {
+  useFrame(({ clock, camera }) => {
     const t = clock.getElapsedTime()
+    if (ruler.current) {
+      // keep the height ruler beside the body, facing the camera, from any orbit angle
+      const a = Math.atan2(camera.position.x, camera.position.z - 0.09)
+      ruler.current.rotation.y = a
+      ruler.current.position.set(-0.52 * Math.cos(a), FLOOR, 0.09 + 0.52 * Math.sin(a))
+    }
     if (ringGroup.current) ringGroup.current.rotation.y = t * 0.05
     if (scan.current) {
       const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -52,14 +60,12 @@ export function HudStage() {
         </mesh>
       </group>
       {mode === 'atlas' && (
-        <group position={[-0.52, FLOOR, 0.09]}>
+        <group ref={ruler} position={[-0.52, FLOOR, 0.09]}>
           <Line points={[[0, 0, 0], [0, 1.72, 0]]} color="#3ee0c8" lineWidth={1} transparent opacity={0.45} />
           {rulerTicks.map((h) => (
             <group key={h} position={[0, h, 0]}>
               <Line points={[[0, 0, 0], [h === 1.72 ? 0.06 : 0.03, 0, 0]]} color="#3ee0c8" lineWidth={1} transparent opacity={0.6} />
-              <Html position={[-0.02, 0, 0]} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
-                <div className="ruler-tag">{h === 1.72 ? '1.72 m' : h.toFixed(2)}</div>
-              </Html>
+              <Tag position={[-0.02, 0, 0]} className="ruler-tag" dx={-22} text={h === 1.72 ? '1.72 m' : h.toFixed(2)} />
             </group>
           ))}
         </group>

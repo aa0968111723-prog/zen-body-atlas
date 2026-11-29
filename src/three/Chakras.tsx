@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import { Html, Line } from '@react-three/drei'
+import { Line } from '@react-three/drei'
+import { Tag } from './Tag'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { chakraById, geo, type V3 } from '../data'
 import { useStore } from '../store'
@@ -14,6 +15,7 @@ const LABEL_OFFSET: Record<string, V3> = {
   wushi: [-0.2, -0.05, 0.0],
 }
 
+const _p = new THREE.Vector3()
 interface MarkerProps { id: string; pos: V3; status: 'confirmed' | 'partial'; color: string; size?: number; region?: [number, number] }
 
 function Marker({ id, pos, status, color, size = 1, region }: MarkerProps) {
@@ -28,9 +30,10 @@ function Marker({ id, pos, status, color, size = 1, region }: MarkerProps) {
       ring: new THREE.SpriteMaterial({ map: status === 'confirmed' ? ringTexture() : dashedRingTexture(), color: c, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true }),
     }
   }, [color, status])
-  useFrame(({ clock }) => {
+  useFrame(({ clock, camera }) => {
     const st = useStore.getState()
     const t = clock.getElapsedTime()
+    const near = THREE.MathUtils.clamp(camera.position.distanceTo(_p.set(pos[0], pos[1], pos[2])) / 2.6, 0.32, 1)
     const sel = st.selection?.kind === 'chakra' && st.selection.id === id
     let intensity = 1
     let scale = 1
@@ -43,8 +46,9 @@ function Marker({ id, pos, status, color, size = 1, region }: MarkerProps) {
       else intensity = st.medIndex < 0 ? 0.8 : 0.22
     } else if (sel) { intensity = 1.5; scale = 1.35 + 0.12 * Math.sin(t * 3) }
     else if (st.selection && st.selection.kind === 'chakra') intensity = 0.45
+    else if (st.selection) { intensity = 0.18; scale = 0.6 }
     const partial = status === 'partial'
-    const s = 0.05 * size * scale
+    const s = 0.05 * size * scale * near
     if (core.current) {
       core.current.scale.set(partial ? s * 0.45 : s, (partial ? s * 0.45 : s) * (region ? 2.4 : 1), 1)
       mats.core.opacity = Math.min(1, (partial ? 0.55 : 0.95) * intensity)
@@ -149,16 +153,14 @@ export function Chakras() {
       {ms.navel && ms.depthCandidates && (
         <group>
           <Line points={[ms.navel, [ms.navel[0], ms.navel[1], ms.navel[2] - 0.065]]} color={col('mingse')} lineWidth={1.2} dashed dashSize={0.006} gapSize={0.005} transparent opacity={0.75} depthTest={false} renderOrder={9} />
-          {ms.depthCandidates.map((d) => (
+          {ms.depthCandidates.map((d, di) => (
             <group key={d.label} position={[ms.navel![0], ms.navel![1], ms.navel![2] - d.depth_m]}>
               <mesh renderOrder={12}>
                 <sphereGeometry args={[0.004, 10, 8]} />
                 <meshBasicMaterial color="#fff2c8" depthTest={false} transparent />
               </mesh>
               {selMingse && (
-                <Html center position={[0.0, 0.0, 0]} zIndexRange={[40, 10]} style={{ pointerEvents: 'none' }}>
-                  <div className="depth-tag">{d.label}？</div>
-                </Html>
+                <Tag className="depth-tag" text={d.label + '？'} dx={di ? 64 : -64} dy={di ? 12 : -12} />
               )}
             </group>
           ))}
@@ -167,12 +169,10 @@ export function Chakras() {
       {selFayan && G.fayan.alt && (
         <group>
           <Marker id="fayan" pos={G.fayan.alt.pos} status="partial" color="#8fa0ff" size={0.4} />
-          <Html position={[G.fayan.alt.pos[0] + 0.1, G.fayan.alt.pos[1] - 0.04, G.fayan.alt.pos[2]]} center style={{ pointerEvents: 'none' }}>
-            <div className="depth-tag">腦下垂體（爭議）</div>
-          </Html>
+          <Tag position={[G.fayan.alt.pos[0] + 0.1, G.fayan.alt.pos[1] - 0.04, G.fayan.alt.pos[2]]} className="depth-tag" text="腦下垂體（爭議）" />
         </group>
       )}
-      {labels && mode === 'atlas' && (
+      {labels && mode === 'atlas' && (!selection || selection.kind === 'chakra') && (
         <group>
           {LABEL_IDS.map((id) => <Label key={id} id={id} />)}
           <LabelProjector />

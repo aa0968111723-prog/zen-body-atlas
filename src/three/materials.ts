@@ -41,11 +41,11 @@ export function createHoloMaterial(color = '#3ee0c8', opacity = 0.07) {
 export function createOrganMaterial(base: THREE.Color) {
   const m = new THREE.MeshStandardMaterial({
     color: base,
-    roughness: 0.45,
-    metalness: 0.05,
+    roughness: 0.5,
+    metalness: 0.08,
     transparent: true,
-    opacity: 0.88,
-    emissive: base.clone().multiplyScalar(0.18),
+    opacity: 0.9,
+    emissive: base.clone().multiplyScalar(0.12),
   })
   return m
 }

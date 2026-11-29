@@ -1,10 +1,11 @@
 import { CHAKRA_STATUS, chakraById, chakraShort } from '../data'
 import { useStore } from '../store'
+import { pick } from '../lib/select'
 import { GROUP_COLOR, LABEL_IDS, labelEls } from '../three/Chakras'
 
 /** Chakra name tags (DOM), projected onto the 3D anchors by LabelProjector. */
 export function ChakraLabels() {
-  const show = useStore((s) => s.layers.chakras && s.layers.labels && s.mode === 'atlas' && s.loaded)
+  const show = useStore((s) => s.layers.chakras && s.layers.labels && s.mode === 'atlas' && s.loaded && (!s.selection || s.selection.kind === 'chakra'))
   const sel = useStore((s) => (s.selection?.kind === 'chakra' ? s.selection.id : null))
   if (!show) return null
   return (
@@ -20,7 +21,7 @@ export function ChakraLabels() {
             className={'ck-label' + ' ' + status + (sel === id ? ' on' : '')}
             style={{ ['--c' as string]: GROUP_COLOR[c.group] ?? '#ffb547', visibility: 'hidden' }}
             data-testid={'chakra-label-' + id}
-            onClick={() => useStore.getState().select({ kind: 'chakra', id })}
+            onClick={() => pick('chakra', id)}
           >
             <i />{chakraShort(c)}{status === 'partial' && <em>?</em>}
           </button>

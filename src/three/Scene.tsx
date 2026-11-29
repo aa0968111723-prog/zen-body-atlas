@@ -11,17 +11,19 @@ import { CameraRig } from './CameraRig'
 import { VirtualOrgans } from './VirtualOrgans'
 import { useStore } from '../store'
 import { DebugHook } from './DebugHook'
+import { TagProjector } from './Tag'
 
 const MicroScene = lazy(() => import('./micro/MicroScene'))
-const FX = typeof location === 'undefined' || !/[?&]fx=0/.test(location.search)
+const FXQ = typeof location === 'undefined' ? '' : (new URLSearchParams(location.search).get('fx') ?? '')
+const FX = FXQ !== '0'
 
 function Lights() {
   return (
     <>
-      <ambientLight intensity={0.55} />
-      <directionalLight position={[1.5, 3, 2.5]} intensity={1.6} color="#dff" />
+      <ambientLight intensity={0.4} />
+      <directionalLight position={[1.5, 3, 2.5]} intensity={1.3} color="#e8ffff" />
       <directionalLight position={[-2, 1, -2]} intensity={0.7} color="#3ee0c8" />
-      <pointLight position={[0, 1.1, 1.2]} intensity={1.2} distance={3} color="#9ff" />
+      <pointLight position={[0, 1.1, 1.2]} intensity={0.8} distance={3} color="#9ff" />
     </>
   )
 }
@@ -43,6 +45,7 @@ export function Scene() {
       <fog attach="fog" args={['#02070b', 5, 14]} />
       <AdaptiveDpr pixelated={false} />
       <DebugHook />
+      <TagProjector />
       {mode !== 'micro' ? (
         <>
           <Lights />
@@ -61,7 +64,7 @@ export function Scene() {
       )}
       {FX && (
       <EffectComposer multisampling={0} enableNormalPass={false}>
-        <Bloom mipmapBlur intensity={mode === 'meditate' ? 1.25 : 0.85} luminanceThreshold={0.22} luminanceSmoothing={0.25} radius={0.7} />
+        {FXQ !== 'v' ? <Bloom mipmapBlur={FXQ !== 'b'} intensity={mode === 'meditate' ? 1.25 : 0.85} luminanceThreshold={0.22} luminanceSmoothing={0.25} radius={0.7} /> : <></>}
         <Vignette eskil={false} offset={0.25} darkness={0.75} />
       </EffectComposer>
       )}

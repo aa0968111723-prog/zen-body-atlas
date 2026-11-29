@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import { Html, Line } from '@react-three/drei'
+import { Line } from '@react-three/drei'
+import { Tag } from './Tag'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import type { Line2 } from 'three/examples/jsm/lines/Line2.js'
 import { geo, MERIDIAN_COLOR, meridianById, type MeridianGeo } from '../data'
@@ -83,9 +84,7 @@ function Acupoints({ g }: { g: MeridianGeo }) {
               <meshBasicMaterial color={meta?.code ? '#ffffff' : color} transparent opacity={meta?.code ? 0.95 : 0.5} depthTest={false} />
             </mesh>
             {labels && meta?.code && (
-              <Html center distanceFactor={1.6} zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
-                <div className="pt-label">{meta.name}<span>{meta.code}</span></div>
-              </Html>
+              <Tag className="pt-label" text={meta.name} sub={meta.code} dy={-12} />
             )}
           </group>
         )

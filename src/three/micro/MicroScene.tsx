@@ -6,6 +6,7 @@ import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { loadGLB } from '../loaders'
 import { useBodyGLTF } from '../useBody'
 import { createHoloMaterial } from '../materials'
+import { ORGAN_TINT } from '../Body'
 import { labelTexture } from '../textures'
 import { useStore } from '../../store'
 import { D, stagesFor, Z_MAX } from './stages'
@@ -97,18 +98,17 @@ export default function MicroScene() {
     body.scene.updateMatrixWorld(true)
     body.scene.traverse((o) => {
       const m = o as THREE.Mesh
-      if (!m.isMesh) return
+      if (!m.isMesh || m.name === 'skin-depth') return
       const key = m.userData.key ?? m.name
-      const mm = new THREE.Mesh(m.geometry, key === 'skin' ? holo : new THREE.MeshStandardMaterial({ color: (m.material as THREE.MeshStandardMaterial).color?.clone() ?? new THREE.Color('#f88'), transparent: true, opacity: 0.85, emissive: new THREE.Color('#000') }))
-      mm.matrixAutoUpdate = false
-      mm.matrix.copy(m.matrixWorld)
+      const tint = ORGAN_TINT[key] ? new THREE.Color(ORGAN_TINT[key]) : null
+      const mm = new THREE.Mesh(m.geometry, key === 'skin' ? holo : new THREE.MeshStandardMaterial({ color: tint ?? (m.material as THREE.MeshStandardMaterial).color?.clone() ?? new THREE.Color('#f88'), transparent: true, opacity: 0.85, emissive: new THREE.Color('#000') }))
+      m.matrixWorld.decompose(mm.position, mm.quaternion, mm.scale)
       const want = branch === 'heart' ? 'heart' : 'liver'
       if (key === want) {
         const mat = mm.material as THREE.MeshStandardMaterial
         mat.emissive = mat.color.clone().multiplyScalar(0.9)
         const om = new THREE.Mesh(m.geometry, new THREE.MeshStandardMaterial({ color: mat.color.clone(), emissive: mat.color.clone().multiplyScalar(0.35), roughness: 0.5, transparent: true }))
-        om.matrixAutoUpdate = false
-        om.matrix.copy(m.matrixWorld)
+        m.matrixWorld.decompose(om.position, om.quaternion, om.scale)
         organMesh = om
       }
       bodyGroup.add(mm)
@@ -200,7 +200,9 @@ export default function MicroScene() {
     const a = centres[i]
     const b = centres[Math.min(stages.length - 1, i + 1)]
     const F = [a[0] + (b[0] - a[0]) * sm, a[1] + (b[1] - a[1]) * sm, a[2] + (b[2] - a[2]) * sm]
-    const view = Math.pow(10, z * D) * 1.6
+    const last = stages.length - 1
+    const zv = z > last ? last + (z - last) * 0.3 : z // gentle final push at atomic scale
+    const view = Math.pow(10, zv * D) * 1.6
     for (let j = 0; j < stages.length; j++) {
       const g = groups.current[j]
       if (!g) continue

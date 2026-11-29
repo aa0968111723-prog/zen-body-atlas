@@ -287,8 +287,26 @@ def snap(points):
         if key is None: q, m = pq, skin
         else: q, m = SUBS[key]
         cp, dist, tri = q.on_surface(pts[sel])
-        out[sel] = cp + m.face_normals[tri] * LIFT
+        out[sel] = outward(cp, m.face_normals[tri])
     return out
+def _hits(o, d, far):
+    loc, ri, _ = skin.ray.intersects_location(o, d, multiple_hits=True)
+    t = np.einsum('ij,ij->i', loc - o[ri], d[ri])
+    return ri, t, far
+def outward(cp, n):
+    """The skin is a double-walled shell (~2 mm). Orient the normal outward (the side whose ray
+    meets fewer walls) and step past the outer wall, then lift LIFT."""
+    eps = 1e-4
+    o1 = cp + n * eps; o2 = cp - n * eps
+    r1, t1, _ = _hits(o1, n, 0); r2, t2, _ = _hits(o2, -n, 0)
+    c1 = np.bincount(r1[t1 < 0.35], minlength=len(cp)); c2 = np.bincount(r2[t2 < 0.35], minlength=len(cp))
+    d = np.where((c2 < c1)[:, None], -n, n)
+    o = cp + d * eps
+    ri, t, _ = _hits(o, d, 0)
+    step = np.zeros(len(cp))
+    for i, tt in zip(ri, t):
+        if 0 < tt < 0.006: step[i] = max(step[i], tt)
+    return cp + d * (step + LIFT)[:, None]
 def smooth(pts, it=2):
     p = np.array(pts)
     for _ in range(it):
