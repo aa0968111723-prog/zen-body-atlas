@@ -45,7 +45,7 @@ export function MeditationRunner() {
 export function MeditationSettings() {
   const s = useStore()
   const seq = medSequence(s.medOrder)
-  const start = () => s.setMed({ medRunning: true, medFocus: true, medChrome: false, medIndex: Math.max(0, s.medIndex), medElapsed: s.medIndex < 0 ? 0 : s.medElapsed })
+  const start = () => s.setMed({ medRunning: true, medFocus: true, medChrome: true, medIndex: Math.max(0, s.medIndex), medElapsed: s.medIndex < 0 ? 0 : s.medElapsed })
   const cur = s.medIndex >= 0 ? seq[s.medIndex] : seq[0]
   return (
     <section className="med-settings" data-testid="med-panel">
@@ -137,6 +137,12 @@ export function MeditationFocus() {
     window.addEventListener('popstate', onPop)
     return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('popstate', onPop) }
   }, [s.medFocus])
+  // controls stay visible for 6 s after start/resume/tap, then fade away so the screen stays quiet
+  useEffect(() => {
+    if (!s.medFocus || !s.medRunning || !s.medChrome || confirm) return
+    const t = window.setTimeout(() => useStore.getState().setMed({ medChrome: false }), 6000)
+    return () => window.clearTimeout(t)
+  }, [s.medFocus, s.medRunning, s.medChrome, confirm, hint])
   if (s.mode !== 'meditate' || !s.medFocus || !c) return null
   const end = () => { setConfirm(false); s.setMed({ medRunning: false, medFocus: false, medIndex: -1, medElapsed: 0, medChrome: true }) }
   const startHold = () => {
@@ -168,11 +174,14 @@ export function MeditationFocus() {
         <div className="med-chrome" onClick={(e) => e.stopPropagation()}>
           {s.medRunning
             ? <button onClick={() => s.setMed({ medRunning: false })} data-testid="med-pause"><Pause size={18} />暫停</button>
-            : <button className="pri" onClick={() => s.setMed({ medRunning: true, medChrome: false })} data-testid="med-resume"><Play size={18} />繼續</button>}
+            : <button className="pri" onClick={() => s.setMed({ medRunning: true, medChrome: true })} data-testid="med-resume"><Play size={18} />繼續</button>}
           <button className="hold" onPointerDown={startHold} onPointerUp={stopHold} onPointerLeave={stopHold} style={{ ['--k' as string]: hold }} data-testid="med-stop"><Square size={16} />按住結束</button>
           <button onClick={() => s.setMed({ medChrome: false })}>隱藏</button>
           {hint && <p className="hint" role="status">請按住 0.6 秒結束</p>}
         </div>
+      )}
+      {!s.medChrome && s.medRunning && (
+        <button className="med-mini" aria-label="暫停" onClick={(e) => { e.stopPropagation(); s.setMed({ medRunning: false, medChrome: true }) }} data-testid="med-pause"><Pause size={16} /></button>
       )}
       {confirm && (
         <div className="dialog" role="dialog" aria-modal="true" aria-label="結束禪定？" onClick={(e) => e.stopPropagation()}>

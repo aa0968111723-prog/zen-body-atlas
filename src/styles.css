@@ -393,3 +393,7 @@ select { min-height: 40px; border: 1px solid var(--line); border-radius: var(--r
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* meditation: a quiet always-available pause while the controls are hidden */
+.med-mini { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--line, #e2e8f0); background: rgba(255,255,255,.72); color: var(--ink-2, #475569); display: grid; place-items: center; opacity: .55; }
+.med-mini:hover, .med-mini:focus-visible { opacity: 1; }

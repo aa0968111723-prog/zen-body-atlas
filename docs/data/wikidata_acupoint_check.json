@@ -1,0 +1,2097 @@
+{
+ "fetched": "2026-11-29",
+ "wikidata_items": 219,
+ "ours": 361,
+ "unique_codes_ours": 361,
+ "covered_codes": 202,
+ "code_verified": 104,
+ "name_only": 98,
+ "name_agree": 202,
+ "name_disagree": [],
+ "no_zh_label": [],
+ "not_in_wikidata": [
+  "SP1",
+  "SP2",
+  "SP3",
+  "SP4",
+  "SP5",
+  "SP12",
+  "SP13",
+  "SP14",
+  "SP15",
+  "SP16",
+  "SP17",
+  "SP18",
+  "SP19",
+  "SP20",
+  "HT2",
+  "HT6",
+  "HT8",
+  "HT9",
+  "SI1",
+  "SI2",
+  "SI3",
+  "SI4",
+  "SI5",
+  "SI6",
+  "SI9",
+  "SI11",
+  "SI12",
+  "SI13",
+  "SI16",
+  "SI17",
+  "SI18",
+  "SI19",
+  "BL1",
+  "BL2",
+  "BL4",
+  "BL5",
+  "BL6",
+  "BL7",
+  "BL8",
+  "BL9",
+  "BL31",
+  "BL32",
+  "BL33",
+  "BL34",
+  "BL42",
+  "BL43",
+  "BL58",
+  "BL59",
+  "BL61",
+  "BL62",
+  "BL63",
+  "BL64",
+  "BL65",
+  "BL67",
+  "KI2",
+  "KI4",
+  "KI7",
+  "KI8",
+  "KI9",
+  "KI10",
+  "KI11",
+  "KI12",
+  "KI13",
+  "KI14",
+  "KI17",
+  "KI18",
+  "KI19",
+  "KI21",
+  "KI22",
+  "KI23",
+  "KI24",
+  "KI25",
+  "KI26",
+  "KI27",
+  "PC8",
+  "PC9",
+  "TE1",
+  "TE2",
+  "TE3",
+  "TE4",
+  "TE6",
+  "TE8",
+  "TE10",
+  "TE11",
+  "TE13",
+  "TE14",
+  "TE15",
+  "TE16",
+  "TE18",
+  "TE19",
+  "TE20",
+  "TE21",
+  "TE22",
+  "TE23",
+  "GB1",
+  "GB2",
+  "GB3",
+  "GB4",
+  "GB5",
+  "GB6",
+  "GB7",
+  "GB8",
+  "GB9",
+  "GB10",
+  "GB11",
+  "GB12",
+  "GB13",
+  "GB15",
+  "GB16",
+  "GB17",
+  "GB18",
+  "GB19",
+  "GB20",
+  "GB26",
+  "GB27",
+  "GB28",
+  "GB32",
+  "GB33",
+  "GB35",
+  "GB36",
+  "GB37",
+  "GB38",
+  "GB39",
+  "GB40",
+  "GB41",
+  "GB42",
+  "GB43",
+  "GB44",
+  "LR1",
+  "LR4",
+  "LR5",
+  "LR6",
+  "LR7",
+  "LR9",
+  "LR11",
+  "LR13",
+  "LR14",
+  "GV15",
+  "GV16",
+  "GV17",
+  "GV18",
+  "GV19",
+  "GV21",
+  "GV22",
+  "GV23",
+  "GV24",
+  "GV25",
+  "GV28",
+  "CV1",
+  "CV6",
+  "CV7",
+  "CV11",
+  "CV15",
+  "CV16",
+  "CV18",
+  "CV19",
+  "CV20",
+  "CV23",
+  "CV24"
+ ],
+ "wikidata_unmatched": [
+  {
+   "qid": "Q1075671",
+   "en": "Glabella",
+   "zh": "眉間点|みけん|グラベラ|印堂穴|미간|眉間",
+   "ambiguous": []
+  },
+  {
+   "qid": "Q10882207",
+   "en": "",
+   "zh": "五輸穴|오행혈|五行穴|輸穴|經穴|滎穴|合穴|井穴",
+   "ambiguous": []
+  },
+  {
+   "qid": "Q11360678",
+   "en": "",
+   "zh": "下合穴|下合穴|下合穴",
+   "ambiguous": []
+  },
+  {
+   "qid": "Q11390400",
+   "en": "",
+   "zh": "兪穴",
+   "ambiguous": []
+  },
+  {
+   "qid": "Q11400544",
+   "en": "",
+   "zh": "募穴|募穴",
+   "ambiguous": []
+  },
+  {
+   "qid": "Q11410021",
+   "en": "",
+   "zh": "原穴",
+   "ambiguous": []
+  },
+  {
+   "qid": "Q11444892",
+   "en": "extrachannel point",
+   "zh": "經外奇穴|奇穴|经外奇穴|奇穴|経外奇穴",
+   "ambiguous": []
+  },
+  {
+   "qid": "Q11452027",
+   "en": "",
+   "zh": "宗穴|四総穴|八総穴",
+   "ambiguous": []
+  },
+  {
+   "qid": "Q11479829",
+   "en": "",
+   "zh": "巨闕兪穴",
+   "ambiguous": []
+  },
+  {
+   "qid": "Q11503889",
+   "en": "",
+   "zh": "新穴",
+   "ambiguous": []
+  },
+  {
+   "qid": "Q11591143",
+   "en": "",
+   "zh": "禁灸穴",
+   "ambiguous": []
+  },
+  {
+   "qid": "Q11591163",
+   "en": "",
+   "zh": "禁鍼穴",
+   "ambiguous": []
+  },
+  {
+   "qid": "Q11610735",
+   "en": "",
+   "zh": "耳穴",
+   "ambiguous": []
+  },
+  {
+   "qid": "Q17032626",
+   "en": "ashi point",
+   "zh": "阿是穴",
+   "ambiguous": []
+  },
+  {
+   "qid": "Q24841453",
+   "en": "Taiyang point",
+   "zh": "太阳穴|太陽穴|太陽穴",
+   "ambiguous": []
+  },
+  {
+   "qid": "Q24894185",
+   "en": "",
+   "zh": "正穴",
+   "ambiguous": []
+  },
+  {
+   "qid": "Q24895629",
+   "en": "",
+   "zh": "人中穴",
+   "ambiguous": []
+  }
+ ],
+ "rows": [
+  {
+   "code": "LU1",
+   "ours": "中府",
+   "qid": "Q10875507",
+   "how": "code",
+   "wd_en": "LU-1",
+   "wd_zh": "中府|中府穴|中府穴",
+   "agree": true
+  },
+  {
+   "code": "LU2",
+   "ours": "雲門",
+   "qid": "Q11660095",
+   "how": "code",
+   "wd_en": "LU2",
+   "wd_zh": "云门|雲門|雲門穴|雲門穴",
+   "agree": true
+  },
+  {
+   "code": "LU3",
+   "ours": "天府",
+   "qid": "Q10939563",
+   "how": "code",
+   "wd_en": "LU3",
+   "wd_zh": "天府|天府穴|天府穴",
+   "agree": true
+  },
+  {
+   "code": "LU4",
+   "ours": "俠白",
+   "qid": "Q11385561",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "侠白|侠白|侠白穴",
+   "agree": true
+  },
+  {
+   "code": "LU5",
+   "ours": "尺澤",
+   "qid": "Q11464867",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "尺澤|尺澤穴|尺沢穴",
+   "agree": true
+  },
+  {
+   "code": "LU6",
+   "ours": "孔最",
+   "qid": "Q10944365",
+   "how": "code",
+   "wd_en": "LU-6",
+   "wd_zh": "孔最穴|孔最穴",
+   "agree": true
+  },
+  {
+   "code": "LU7",
+   "ours": "列缺",
+   "qid": "Q10897016",
+   "how": "code",
+   "wd_en": "LU 7",
+   "wd_zh": "列缺|列缺穴|列缺穴",
+   "agree": true
+  },
+  {
+   "code": "LU8",
+   "ours": "經渠",
+   "qid": "Q11606490",
+   "how": "code",
+   "wd_en": "LU-8",
+   "wd_zh": "經渠穴|経渠穴",
+   "agree": true
+  },
+  {
+   "code": "LU9",
+   "ours": "太淵",
+   "qid": "Q10959745",
+   "how": "code",
+   "wd_en": "LU-9",
+   "wd_zh": "太淵穴|太淵穴",
+   "agree": true
+  },
+  {
+   "code": "LU10",
+   "ours": "魚際",
+   "qid": "Q11172510",
+   "how": "code",
+   "wd_en": "LU-10",
+   "wd_zh": "鱼际|魚際|魚際|ぎょさいけつ|ぎょさい|魚際穴|어제|魚際穴",
+   "agree": true
+  },
+  {
+   "code": "LU11",
+   "ours": "少商",
+   "qid": "Q11036181",
+   "how": "code",
+   "wd_en": "LU-11",
+   "wd_zh": "少商|少商穴|少商穴",
+   "agree": true
+  },
+  {
+   "code": "LI1",
+   "ours": "商陽",
+   "qid": "Q10923217",
+   "how": "code",
+   "wd_en": "LI-1",
+   "wd_zh": "商阳|商陽穴|商陽穴",
+   "agree": true
+  },
+  {
+   "code": "LI2",
+   "ours": "二間",
+   "qid": "Q5361544",
+   "how": "code",
+   "wd_en": "LI-2",
+   "wd_zh": "二间|二間穴|二間穴|二间穴|二間穴|二間穴",
+   "agree": true
+  },
+  {
+   "code": "LI3",
+   "ours": "三間",
+   "qid": "Q5361547",
+   "how": "code",
+   "wd_en": "LI-3",
+   "wd_zh": "さんかんけつ|三間|三間穴|三間穴|三间穴|三間穴|三間穴",
+   "agree": true
+  },
+  {
+   "code": "LI4",
+   "ours": "合谷",
+   "qid": "Q5963677",
+   "how": "code",
+   "wd_en": "Hégǔ L.I. 4",
+   "wd_zh": "ごうこくけつ|合谷|合谷穴|合谷穴|合谷穴|合谷穴|合谷穴",
+   "agree": true
+  },
+  {
+   "code": "LI5",
+   "ours": "陽谿",
+   "qid": "Q11658821",
+   "how": "code",
+   "wd_en": "LI-5",
+   "wd_zh": "陽溪|ヨーケイ|ようけいけつ|陽渓|阳溪穴|陽谿穴|陽谿穴",
+   "agree": true
+  },
+  {
+   "code": "LI6",
+   "ours": "偏歷",
+   "qid": "Q10888824",
+   "how": "code",
+   "wd_en": "LI-6",
+   "wd_zh": "偏歴|偏歷|へんれきけつ|偏歷穴|偏歴穴",
+   "agree": true
+  },
+  {
+   "code": "LI7",
+   "ours": "溫溜",
+   "qid": "Q11562982",
+   "how": "code",
+   "wd_en": "LI-7",
+   "wd_zh": "溫溜穴|温溜穴",
+   "agree": true
+  },
+  {
+   "code": "LI8",
+   "ours": "下廉",
+   "qid": "Q10868528",
+   "how": "code",
+   "wd_en": "LI-8",
+   "wd_zh": "下廉穴|下廉穴",
+   "agree": true
+  },
+  {
+   "code": "LI9",
+   "ours": "上廉",
+   "qid": "Q10867430",
+   "how": "code",
+   "wd_en": "LI-9",
+   "wd_zh": "上廉穴|上廉穴",
+   "agree": true
+  },
+  {
+   "code": "LI10",
+   "ours": "手三里",
+   "qid": "Q11075716",
+   "how": "code",
+   "wd_en": "LI-10",
+   "wd_zh": "手三里穴|手三里穴",
+   "agree": true
+  },
+  {
+   "code": "LI11",
+   "ours": "曲池",
+   "qid": "Q11090709",
+   "how": "code",
+   "wd_en": "LI-11",
+   "wd_zh": "曲池穴|曲池穴",
+   "agree": true
+  },
+  {
+   "code": "LI12",
+   "ours": "肘髎",
+   "qid": "Q17012398",
+   "how": "code",
+   "wd_en": "LI-12",
+   "wd_zh": "肘髎|肘髎穴|肘髎穴",
+   "agree": true
+  },
+  {
+   "code": "LI13",
+   "ours": "手五里",
+   "qid": "Q11075717",
+   "how": "code",
+   "wd_en": "LI-13",
+   "wd_zh": "テゴリ|手五里|てごり|てのごりけつ|手五里穴|手五里穴",
+   "agree": true
+  },
+  {
+   "code": "LI14",
+   "ours": "臂臑",
+   "qid": "Q16078229",
+   "how": "code",
+   "wd_en": "LI-14",
+   "wd_zh": "臂臑|臂臑穴|臂臑穴",
+   "agree": true
+  },
+  {
+   "code": "LI15",
+   "ours": "肩髃",
+   "qid": "Q11611617",
+   "how": "code",
+   "wd_en": "LI-15",
+   "wd_zh": "肩髃穴|肩髃穴",
+   "agree": true
+  },
+  {
+   "code": "LI16",
+   "ours": "巨骨",
+   "qid": "Q11058016",
+   "how": "code",
+   "wd_en": "LI-16",
+   "wd_zh": "巨骨穴|巨骨穴",
+   "agree": true
+  },
+  {
+   "code": "LI17",
+   "ours": "天鼎",
+   "qid": "Q10940950",
+   "how": "code",
+   "wd_en": "LI-17",
+   "wd_zh": "天鼎穴|天鼎穴",
+   "agree": true
+  },
+  {
+   "code": "LI18",
+   "ours": "扶突",
+   "qid": "Q11076286",
+   "how": "code",
+   "wd_en": "LI-18",
+   "wd_zh": "扶突|扶突|扶突穴|扶突穴",
+   "agree": true
+  },
+  {
+   "code": "LI19",
+   "ours": "口禾髎",
+   "qid": "Q10913007",
+   "how": "code",
+   "wd_en": "LI-19",
+   "wd_zh": "こうかりょう|口禾髎|禾髎|口禾髎穴|禾髎穴",
+   "agree": true
+  },
+  {
+   "code": "LI20",
+   "ours": "迎香",
+   "qid": "Q11638360",
+   "how": "code",
+   "wd_en": "LI-20",
+   "wd_zh": "迎香穴|迎香穴",
+   "agree": true
+  },
+  {
+   "code": "ST1",
+   "ours": "承泣",
+   "qid": "Q11076381",
+   "how": "code",
+   "wd_en": "ST-1",
+   "wd_zh": "承泣|Tear Container|Receiver|承泣|承泣穴|承泣穴",
+   "agree": true
+  },
+  {
+   "code": "ST2",
+   "ours": "四白",
+   "qid": "Q10925211",
+   "how": "code",
+   "wd_en": "ST-2",
+   "wd_zh": "四白|シハク|しはく|四白|四白穴|四白穴",
+   "agree": true
+  },
+  {
+   "code": "ST3",
+   "ours": "巨髎",
+   "qid": "Q11058019",
+   "how": "code",
+   "wd_en": "ST-3",
+   "wd_zh": "巨髎|巨髎|巨髎穴|巨髎穴",
+   "agree": true
+  },
+  {
+   "code": "ST4",
+   "ours": "地倉",
+   "qid": "Q10928243",
+   "how": "code",
+   "wd_en": "ST-4",
+   "wd_zh": "地倉|地倉穴|地倉穴",
+   "agree": true
+  },
+  {
+   "code": "ST5",
+   "ours": "大迎",
+   "qid": "Q10938126",
+   "how": "code",
+   "wd_en": "ST-5",
+   "wd_zh": "大迎|大迎穴|大迎穴",
+   "agree": true
+  },
+  {
+   "code": "ST6",
+   "ours": "頰車",
+   "qid": "Q17002371",
+   "how": "code",
+   "wd_en": "ST-6",
+   "wd_zh": "頰車|頰車穴|頰車穴|頰車穴",
+   "agree": true
+  },
+  {
+   "code": "ST7",
+   "ours": "下關",
+   "qid": "Q10868756",
+   "how": "code",
+   "wd_en": "ST-7",
+   "wd_zh": "ゲカン|げかん|下関|下關穴|下関穴",
+   "agree": true
+  },
+  {
+   "code": "ST8",
+   "ours": "頭維",
+   "qid": "Q17007691",
+   "how": "code",
+   "wd_en": "ST-8",
+   "wd_zh": "頭維|頭維穴|頭維穴|頭維穴",
+   "agree": true
+  },
+  {
+   "code": "ST9",
+   "ours": "人迎",
+   "qid": "Q10883629",
+   "how": "code",
+   "wd_en": "ST-9",
+   "wd_zh": "人迎穴|人迎穴",
+   "agree": true
+  },
+  {
+   "code": "ST10",
+   "ours": "水突",
+   "qid": "Q11130430",
+   "how": "code",
+   "wd_en": "ST-10",
+   "wd_zh": "水突|水突穴|水突穴",
+   "agree": true
+  },
+  {
+   "code": "ST11",
+   "ours": "氣舍",
+   "qid": "Q11129350",
+   "how": "code",
+   "wd_en": "ST-11",
+   "wd_zh": "氣舍穴|気舎穴",
+   "agree": true
+  },
+  {
+   "code": "ST12",
+   "ours": "缺盆",
+   "qid": "Q10949098",
+   "how": "code",
+   "wd_en": "ST-12",
+   "wd_zh": "缺盆|缺盆穴|缺盆穴",
+   "agree": true
+  },
+  {
+   "code": "ST13",
+   "ours": "氣戶",
+   "qid": "Q11129344",
+   "how": "code",
+   "wd_en": "ST-13",
+   "wd_zh": "気戸|氣戶穴|気戸穴",
+   "agree": true
+  },
+  {
+   "code": "ST14",
+   "ours": "庫房",
+   "qid": "Q11063485",
+   "how": "code",
+   "wd_en": "ST-14",
+   "wd_zh": "庫房|庫房穴|庫房穴",
+   "agree": true
+  },
+  {
+   "code": "ST15",
+   "ours": "屋翳",
+   "qid": "Q11042443",
+   "how": "code",
+   "wd_en": "ST-15",
+   "wd_zh": "屋翳|屋翳穴|屋翳穴",
+   "agree": true
+  },
+  {
+   "code": "ST16",
+   "ours": "膺窗",
+   "qid": "Q17164530",
+   "how": "code",
+   "wd_en": "ST-16",
+   "wd_zh": "膺窓|膺窗穴|膺窓穴",
+   "agree": true
+  },
+  {
+   "code": "ST17",
+   "ours": "乳中",
+   "qid": "Q10879825",
+   "how": "code",
+   "wd_en": "ST-17",
+   "wd_zh": "にゅうちゅう|乳中|乳中穴|乳中穴",
+   "agree": true
+  },
+  {
+   "code": "ST18",
+   "ours": "乳根",
+   "qid": "Q10879845",
+   "how": "code",
+   "wd_en": "ST-18",
+   "wd_zh": "乳根穴|乳根穴|にゅうこん|乳根",
+   "agree": true
+  },
+  {
+   "code": "ST19",
+   "ours": "不容",
+   "qid": "Q10868848",
+   "how": "code",
+   "wd_en": "ST-19",
+   "wd_zh": "不容|不容穴|不容穴",
+   "agree": true
+  },
+  {
+   "code": "ST20",
+   "ours": "承滿",
+   "qid": "Q11076383",
+   "how": "code",
+   "wd_en": "ST-20",
+   "wd_zh": "承満|承滿穴|承満穴",
+   "agree": true
+  },
+  {
+   "code": "ST21",
+   "ours": "梁門",
+   "qid": "Q11114428",
+   "how": "code",
+   "wd_en": "ST-21",
+   "wd_zh": "梁門|梁門穴|梁門穴",
+   "agree": true
+  },
+  {
+   "code": "ST22",
+   "ours": "關門",
+   "qid": "Q16078083",
+   "how": "code",
+   "wd_en": "ST-22",
+   "wd_zh": "関門|關門穴|関門穴",
+   "agree": true
+  },
+  {
+   "code": "ST23",
+   "ours": "太乙",
+   "qid": "Q10940988",
+   "how": "code",
+   "wd_en": "ST-23",
+   "wd_zh": "太乙|太乙穴|太乙穴",
+   "agree": true
+  },
+  {
+   "code": "ST24",
+   "ours": "滑肉門",
+   "qid": "Q17001645",
+   "how": "code",
+   "wd_en": "ST-24",
+   "wd_zh": "滑肉門|滑肉門穴|滑肉門穴",
+   "agree": true
+  },
+  {
+   "code": "ST25",
+   "ours": "天樞",
+   "qid": "Q10939803",
+   "how": "code",
+   "wd_en": "ST-25",
+   "wd_zh": "天枢|天樞穴|天枢穴",
+   "agree": true
+  },
+  {
+   "code": "ST26",
+   "ours": "外陵",
+   "qid": "Q10932408",
+   "how": "code",
+   "wd_en": "ST-26",
+   "wd_zh": "外陵|外陵穴|外陵穴",
+   "agree": true
+  },
+  {
+   "code": "ST27",
+   "ours": "大巨",
+   "qid": "Q10935242",
+   "how": "code",
+   "wd_en": "ST-27",
+   "wd_zh": "ダイコ|だいこ|大巨|大巨穴|大巨穴",
+   "agree": true
+  },
+  {
+   "code": "ST28",
+   "ours": "水道",
+   "qid": "Q11130698",
+   "how": "code",
+   "wd_en": "ST-28",
+   "wd_zh": "水道|水道穴|水道穴",
+   "agree": true
+  },
+  {
+   "code": "ST29",
+   "ours": "歸來",
+   "qid": "Q11125173",
+   "how": "code",
+   "wd_en": "ST-29",
+   "wd_zh": "帰来|歸來穴|帰来穴",
+   "agree": true
+  },
+  {
+   "code": "ST30",
+   "ours": "氣衝",
+   "qid": "Q11129351",
+   "how": "code",
+   "wd_en": "ST-30",
+   "wd_zh": "気衝|氣衝穴|気衝穴",
+   "agree": true
+  },
+  {
+   "code": "ST31",
+   "ours": "髀關",
+   "qid": "Q16078364",
+   "how": "code",
+   "wd_en": "ST-31",
+   "wd_zh": "髀関|髀關穴|髀関穴",
+   "agree": true
+  },
+  {
+   "code": "ST32",
+   "ours": "伏兔",
+   "qid": "Q10885265",
+   "how": "code",
+   "wd_en": "ST-32",
+   "wd_zh": "伏兔穴|伏兔穴|ふくと|フクト|伏兔",
+   "agree": true
+  },
+  {
+   "code": "ST33",
+   "ours": "陰市",
+   "qid": "Q15942431",
+   "how": "code",
+   "wd_en": "ST-33",
+   "wd_zh": "陰市|陰市穴|陰市穴",
+   "agree": true
+  },
+  {
+   "code": "ST34",
+   "ours": "梁丘",
+   "qid": "Q10993356",
+   "how": "code",
+   "wd_en": "ST-34",
+   "wd_zh": "梁丘穴|梁丘穴",
+   "agree": true
+  },
+  {
+   "code": "ST35",
+   "ours": "犢鼻",
+   "qid": "Q11571124",
+   "how": "code",
+   "wd_en": "ST-35",
+   "wd_zh": "犢鼻穴|犢鼻穴",
+   "agree": true
+  },
+  {
+   "code": "ST36",
+   "ours": "足三里",
+   "qid": "Q10972389",
+   "how": "code",
+   "wd_en": "ST-36",
+   "wd_zh": "足三里穴|足三里穴",
+   "agree": true
+  },
+  {
+   "code": "ST37",
+   "ours": "上巨虛",
+   "qid": "Q10867403",
+   "how": "code",
+   "wd_en": "ST-37",
+   "wd_zh": "ジョーコキョ|上巨虚|じょうこきょ|上巨虛穴|上巨虛穴|上巨虚穴",
+   "agree": true
+  },
+  {
+   "code": "ST38",
+   "ours": "條口",
+   "qid": "Q11115521",
+   "how": "code",
+   "wd_en": "ST-38",
+   "wd_zh": "條口穴|条口|條口穴|条口穴",
+   "agree": true
+  },
+  {
+   "code": "ST39",
+   "ours": "下巨虛",
+   "qid": "Q10868518",
+   "how": "code",
+   "wd_en": "ST-39",
+   "wd_zh": "下巨虚|下巨虛穴|下巨虚穴",
+   "agree": true
+  },
+  {
+   "code": "ST40",
+   "ours": "豐隆",
+   "qid": "Q16078656",
+   "how": "code",
+   "wd_en": "ST-40",
+   "wd_zh": "豊隆|豐隆穴|豊隆穴",
+   "agree": true
+  },
+  {
+   "code": "ST41",
+   "ours": "解谿",
+   "qid": "Q17002284",
+   "how": "code",
+   "wd_en": "ST-41",
+   "wd_zh": "解谿|解谿穴|解谿穴",
+   "agree": true
+  },
+  {
+   "code": "ST42",
+   "ours": "衝陽",
+   "qid": "Q16078512",
+   "how": "code",
+   "wd_en": "ST-42",
+   "wd_zh": "ショーヨー|衝陽|しょうよう|衝陽穴|衝陽穴",
+   "agree": true
+  },
+  {
+   "code": "ST43",
+   "ours": "陷谷",
+   "qid": "Q17009277",
+   "how": "code",
+   "wd_en": "ST-43",
+   "wd_zh": "かんこく|陥谷|陷谷穴|陥谷穴",
+   "agree": true
+  },
+  {
+   "code": "ST44",
+   "ours": "內庭",
+   "qid": "Q10891275",
+   "how": "code",
+   "wd_en": "ST-44",
+   "wd_zh": "内庭|內庭穴|内庭穴",
+   "agree": true
+  },
+  {
+   "code": "ST45",
+   "ours": "厲兌",
+   "qid": "Q10911458",
+   "how": "code",
+   "wd_en": "ST-45",
+   "wd_zh": "厲兌穴|厲兌穴",
+   "agree": true
+  },
+  {
+   "code": "SP6",
+   "ours": "三陰交",
+   "qid": "Q10867107",
+   "how": "code",
+   "wd_en": "SP-6",
+   "wd_zh": "さんいんこうけつ|三陰交穴|三陰交|三陰交穴",
+   "agree": true
+  },
+  {
+   "code": "SP7",
+   "ours": "漏谷",
+   "qid": "Q11565416",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "漏谷|漏谷|漏谷穴",
+   "agree": true
+  },
+  {
+   "code": "SP8",
+   "ours": "地機",
+   "qid": "Q11424449",
+   "how": "code",
+   "wd_en": "Earth machine",
+   "wd_zh": "地机|地機穴|地機|ちきけつ",
+   "agree": true
+  },
+  {
+   "code": "SP9",
+   "ours": "陰陵泉",
+   "qid": "Q11658255",
+   "how": "code",
+   "wd_en": "Yin hill spring",
+   "wd_zh": "陰陵泉穴|インリョーセン|いんりょうせん|陰陵泉|阴陵泉|陰陵泉穴",
+   "agree": true
+  },
+  {
+   "code": "SP10",
+   "ours": "血海",
+   "qid": "Q11625951",
+   "how": "code",
+   "wd_en": "SP-10",
+   "wd_zh": "血海|けっかいけつ|血海穴|血海穴",
+   "agree": true
+  },
+  {
+   "code": "SP11",
+   "ours": "箕門",
+   "qid": "Q11603168",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "箕门|箕门|箕門穴",
+   "agree": true
+  },
+  {
+   "code": "SP21",
+   "ours": "大包",
+   "qid": "Q11433081",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "大包穴",
+   "agree": true
+  },
+  {
+   "code": "HT1",
+   "ours": "極泉",
+   "qid": "Q11120055",
+   "how": "code",
+   "wd_en": "HT-1",
+   "wd_zh": "极泉|極泉|極泉穴|極泉穴",
+   "agree": true
+  },
+  {
+   "code": "HT3",
+   "ours": "少海",
+   "qid": "Q11464765",
+   "how": "code",
+   "wd_en": "HT-3",
+   "wd_zh": "少海穴|少海穴",
+   "agree": true
+  },
+  {
+   "code": "HT4",
+   "ours": "靈道",
+   "qid": "Q17028205",
+   "how": "code",
+   "wd_en": "HT-4",
+   "wd_zh": "霊道|靈道穴|霊道穴",
+   "agree": true
+  },
+  {
+   "code": "HT5",
+   "ours": "通里",
+   "qid": "Q17066363",
+   "how": "code",
+   "wd_en": "HT-5",
+   "wd_zh": "通里穴|通里穴",
+   "agree": true
+  },
+  {
+   "code": "HT7",
+   "ours": "神門",
+   "qid": "Q11591019",
+   "how": "name-only",
+   "wd_en": "Shenmen",
+   "wd_zh": "神門穴",
+   "agree": true
+  },
+  {
+   "code": "SI7",
+   "ours": "支正",
+   "qid": "Q11498823",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "支正穴",
+   "agree": true
+  },
+  {
+   "code": "SI8",
+   "ours": "小海",
+   "qid": "Q11462649",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "小海穴",
+   "agree": true
+  },
+  {
+   "code": "SI10",
+   "ours": "臑俞",
+   "qid": "Q11612422",
+   "how": "code",
+   "wd_en": "Point of agreement of the humerus",
+   "wd_zh": "臑兪|ジュユ|じゅゆ|臑腧|臑俞穴|臑兪穴",
+   "agree": true
+  },
+  {
+   "code": "SI14",
+   "ours": "肩外俞",
+   "qid": "Q11611623",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "肩外兪穴",
+   "agree": true
+  },
+  {
+   "code": "SI15",
+   "ours": "肩中俞",
+   "qid": "Q11611621",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "肩中兪穴",
+   "agree": true
+  },
+  {
+   "code": "BL3",
+   "ours": "眉衝",
+   "qid": "Q11582591",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "眉衝穴",
+   "agree": true
+  },
+  {
+   "code": "BL10",
+   "ours": "天柱",
+   "qid": "Q18457840",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "天柱穴",
+   "agree": true
+  },
+  {
+   "code": "BL11",
+   "ours": "大杼",
+   "qid": "Q11436174",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "大杼穴",
+   "agree": true
+  },
+  {
+   "code": "BL12",
+   "ours": "風門",
+   "qid": "Q11665625",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "風門穴",
+   "agree": true
+  },
+  {
+   "code": "BL13",
+   "ours": "肺俞",
+   "qid": "Q11611663",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "肺兪穴",
+   "agree": true
+  },
+  {
+   "code": "BL14",
+   "ours": "厥陰俞",
+   "qid": "Q11410095",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "厥陰兪穴",
+   "agree": true
+  },
+  {
+   "code": "BL15",
+   "ours": "心俞",
+   "qid": "Q11490568",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "心兪穴",
+   "agree": true
+  },
+  {
+   "code": "BL16",
+   "ours": "督俞",
+   "qid": "Q11583766",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "督兪穴",
+   "agree": true
+  },
+  {
+   "code": "BL17",
+   "ours": "膈俞",
+   "qid": "Q11612381",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "膈兪穴",
+   "agree": true
+  },
+  {
+   "code": "BL18",
+   "ours": "肝俞",
+   "qid": "Q11611492",
+   "how": "name-only",
+   "wd_en": "Points of agreement of the liver",
+   "wd_zh": "肝俞穴|肝兪穴|肝俞|カンユ|肝兪|かんゆ",
+   "agree": true
+  },
+  {
+   "code": "BL19",
+   "ours": "膽俞",
+   "qid": "Q11611678",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "胆兪穴",
+   "agree": true
+  },
+  {
+   "code": "BL20",
+   "ours": "脾俞",
+   "qid": "Q11612282",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "脾兪穴",
+   "agree": true
+  },
+  {
+   "code": "BL21",
+   "ours": "胃俞",
+   "qid": "Q11611670",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "胃兪穴",
+   "agree": true
+  },
+  {
+   "code": "BL22",
+   "ours": "三焦俞",
+   "qid": "Q11356648",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "三焦兪穴",
+   "agree": true
+  },
+  {
+   "code": "BL23",
+   "ours": "腎俞",
+   "qid": "Q11612286",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "腎兪穴",
+   "agree": true
+  },
+  {
+   "code": "BL24",
+   "ours": "氣海俞",
+   "qid": "Q10779703",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "気海兪穴",
+   "agree": true
+  },
+  {
+   "code": "BL25",
+   "ours": "大腸俞",
+   "qid": "Q11438566",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "大腸兪穴",
+   "agree": true
+  },
+  {
+   "code": "BL26",
+   "ours": "關元俞",
+   "qid": "Q11655563",
+   "how": "name-only",
+   "wd_en": "Points of agreement of the gate of origin",
+   "wd_zh": "关元兪|関元兪|カンゲンユ|かんげんゆ|關元俞穴|関元兪穴",
+   "agree": true
+  },
+  {
+   "code": "BL27",
+   "ours": "小腸俞",
+   "qid": "Q11463500",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "小腸兪穴",
+   "agree": true
+  },
+  {
+   "code": "BL28",
+   "ours": "膀胱俞",
+   "qid": "Q11612374",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "膀胱兪穴",
+   "agree": true
+  },
+  {
+   "code": "BL29",
+   "ours": "中膂俞",
+   "qid": "Q11366907",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "中膂兪穴",
+   "agree": true
+  },
+  {
+   "code": "BL30",
+   "ours": "白環俞",
+   "qid": "Q11580087",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "白環兪穴",
+   "agree": true
+  },
+  {
+   "code": "BL35",
+   "ours": "會陽",
+   "qid": "Q11381350",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "会陽穴",
+   "agree": true
+  },
+  {
+   "code": "BL36",
+   "ours": "承扶",
+   "qid": "Q11497326",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "承扶穴",
+   "agree": true
+  },
+  {
+   "code": "BL37",
+   "ours": "殷門",
+   "qid": "Q11547107",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "殷門穴",
+   "agree": true
+  },
+  {
+   "code": "BL38",
+   "ours": "浮郄",
+   "qid": "Q11558565",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "浮げき穴|浮郄穴",
+   "agree": true
+  },
+  {
+   "code": "BL39",
+   "ours": "委陽",
+   "qid": "Q11447311",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "委陽穴",
+   "agree": true
+  },
+  {
+   "code": "BL40",
+   "ours": "委中",
+   "qid": "Q11447301",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "委中穴",
+   "agree": true
+  },
+  {
+   "code": "BL41",
+   "ours": "附分",
+   "qid": "Q11658019",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "附分穴",
+   "agree": true
+  },
+  {
+   "code": "BL44",
+   "ours": "神堂",
+   "qid": "Q11588859",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "神堂穴",
+   "agree": true
+  },
+  {
+   "code": "BL45",
+   "ours": "譩譆",
+   "qid": "Q11259114",
+   "how": "name-only",
+   "wd_en": "Sighing Giggling",
+   "wd_zh": "譩譆穴|譩譆|いき穴",
+   "agree": true
+  },
+  {
+   "code": "BL46",
+   "ours": "膈關",
+   "qid": "Q11612382",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "膈関穴",
+   "agree": true
+  },
+  {
+   "code": "BL47",
+   "ours": "魂門",
+   "qid": "Q11673614",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "魂門穴",
+   "agree": true
+  },
+  {
+   "code": "BL48",
+   "ours": "陽綱",
+   "qid": "Q11658817",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "陽綱穴",
+   "agree": true
+  },
+  {
+   "code": "BL49",
+   "ours": "意舍",
+   "qid": "Q11493029",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "意舎穴",
+   "agree": true
+  },
+  {
+   "code": "BL50",
+   "ours": "胃倉",
+   "qid": "Q11611668",
+   "how": "code",
+   "wd_en": "BL-50",
+   "wd_zh": "胃倉|胃倉穴",
+   "agree": true
+  },
+  {
+   "code": "BL51",
+   "ours": "肓門",
+   "qid": "Q11611453",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "肓門穴",
+   "agree": true
+  },
+  {
+   "code": "BL52",
+   "ours": "志室",
+   "qid": "Q11490867",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "志室穴",
+   "agree": true
+  },
+  {
+   "code": "BL53",
+   "ours": "胞肓",
+   "qid": "Q11611748",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "胞肓|胞肓|胞肓穴",
+   "agree": true
+  },
+  {
+   "code": "BL54",
+   "ours": "秩邊",
+   "qid": "Q11596177",
+   "how": "name-only",
+   "wd_en": "Lowest edge",
+   "wd_zh": "秩边|秩邊|チッペン|ちっぺん|秩辺|秩邊穴|秩辺穴",
+   "agree": true
+  },
+  {
+   "code": "BL55",
+   "ours": "合陽",
+   "qid": "Q11412549",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "合陽穴",
+   "agree": true
+  },
+  {
+   "code": "BL56",
+   "ours": "承筋",
+   "qid": "Q11497331",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "承筋穴",
+   "agree": true
+  },
+  {
+   "code": "BL57",
+   "ours": "承山",
+   "qid": "Q11497322",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "承山穴",
+   "agree": true
+  },
+  {
+   "code": "BL60",
+   "ours": "崑崙",
+   "qid": "Q11477148",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "崑崙穴",
+   "agree": true
+  },
+  {
+   "code": "BL66",
+   "ours": "足通谷",
+   "qid": "Q11637060",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "足通谷|足通谷|足通谷穴",
+   "agree": true
+  },
+  {
+   "code": "KI1",
+   "ours": "湧泉",
+   "qid": "Q6759298",
+   "how": "code",
+   "wd_en": "KI-1",
+   "wd_zh": "ユーセン|湧泉|湧泉|涌泉|ゆうせん|湧泉穴|湧泉穴",
+   "agree": true
+  },
+  {
+   "code": "KI3",
+   "ours": "太谿",
+   "qid": "Q11444507",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "太谿穴",
+   "agree": true
+  },
+  {
+   "code": "KI5",
+   "ours": "水泉",
+   "qid": "Q11548889",
+   "how": "code",
+   "wd_en": "Water spring",
+   "wd_zh": "水泉|スイセン|すいせん|水泉穴|水泉穴",
+   "agree": true
+  },
+  {
+   "code": "KI6",
+   "ours": "照海",
+   "qid": "Q11567784",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "照海穴",
+   "agree": true
+  },
+  {
+   "code": "KI15",
+   "ours": "中注",
+   "qid": "Q9384502",
+   "how": "code",
+   "wd_en": "KI-15",
+   "wd_zh": "中注|ちゅうちゅう|中注穴|中注穴",
+   "agree": true
+  },
+  {
+   "code": "KI16",
+   "ours": "肓俞",
+   "qid": "Q11611451",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "肓兪穴",
+   "agree": true
+  },
+  {
+   "code": "KI20",
+   "ours": "腹通谷",
+   "qid": "Q11612371",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "腹通谷|腹通谷|腹通谷穴",
+   "agree": true
+  },
+  {
+   "code": "PC1",
+   "ours": "天池",
+   "qid": "Q10939884",
+   "how": "code",
+   "wd_en": "PC1",
+   "wd_zh": "天池穴|天池穴",
+   "agree": true
+  },
+  {
+   "code": "PC2",
+   "ours": "天泉",
+   "qid": "Q11442768",
+   "how": "name-only",
+   "wd_en": "Heavenly spring",
+   "wd_zh": "天泉|天泉穴|天泉穴|天泉|テンセン|てんせん",
+   "agree": true
+  },
+  {
+   "code": "PC3",
+   "ours": "曲澤",
+   "qid": "Q11515087",
+   "how": "name-only",
+   "wd_en": "Marsh on a bend",
+   "wd_zh": "曲澤穴|曲泽|曲沢|きょくたく|曲澤|曲沢穴",
+   "agree": true
+  },
+  {
+   "code": "PC4",
+   "ours": "郄門",
+   "qid": "Q11266057",
+   "how": "code",
+   "wd_en": "PC4",
+   "wd_zh": "郄門穴|げき門穴",
+   "agree": true
+  },
+  {
+   "code": "PC5",
+   "ours": "間使",
+   "qid": "Q11655377",
+   "how": "name-only",
+   "wd_en": "Intermediary",
+   "wd_zh": "間使穴|かんし|間使|カンシ|间使|間使穴",
+   "agree": true
+  },
+  {
+   "code": "PC6",
+   "ours": "內關",
+   "qid": "Q11394645",
+   "how": "name-only",
+   "wd_en": "Nei guan",
+   "wd_zh": "內關穴|内关|内関穴|内関|ナイカン|ないかん|内關",
+   "agree": true
+  },
+  {
+   "code": "PC7",
+   "ours": "大陵",
+   "qid": "Q11441702",
+   "how": "name-only",
+   "wd_en": "Great hill",
+   "wd_zh": "大陵穴|大陵|だいりょう|ダイリョー|대릉혈|大陵|大陵穴",
+   "agree": true
+  },
+  {
+   "code": "TE5",
+   "ours": "外關",
+   "qid": "Q11430566",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "外関穴",
+   "agree": true
+  },
+  {
+   "code": "TE7",
+   "ours": "會宗",
+   "qid": "Q11381192",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "会宗穴",
+   "agree": true
+  },
+  {
+   "code": "TE9",
+   "ours": "四瀆",
+   "qid": "Q10925177",
+   "how": "code",
+   "wd_en": "TE-9",
+   "wd_zh": "四瀆|四瀆穴|四瀆穴",
+   "agree": true
+  },
+  {
+   "code": "TE12",
+   "ours": "消濼",
+   "qid": "Q11559469",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "消濼穴",
+   "agree": true
+  },
+  {
+   "code": "TE17",
+   "ours": "翳風",
+   "qid": "Q11610570",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "翳風穴",
+   "agree": true
+  },
+  {
+   "code": "GB14",
+   "ours": "陽白",
+   "qid": "Q11658812",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "陽白穴",
+   "agree": true
+  },
+  {
+   "code": "GB21",
+   "ours": "肩井",
+   "qid": "Q11611622",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "肩井穴",
+   "agree": true
+  },
+  {
+   "code": "GB22",
+   "ours": "淵腋",
+   "qid": "Q11560362",
+   "how": "name-only",
+   "wd_en": "Depth of armpit",
+   "wd_zh": "淵腋|エンエキ|えんえき|渊腋|淵腋穴",
+   "agree": true
+  },
+  {
+   "code": "GB23",
+   "ours": "輒筋",
+   "qid": "Q11637627",
+   "how": "name-only",
+   "wd_en": "Side muscle",
+   "wd_zh": "チョーキン|ちょうきん|輒筋|輒筋穴|輒筋穴",
+   "agree": true
+  },
+  {
+   "code": "GB24",
+   "ours": "日月",
+   "qid": "Q11505488",
+   "how": "name-only",
+   "wd_en": "Sun and moon",
+   "wd_zh": "ジツゲツ|じつげつ|日月|日月穴|日月穴",
+   "agree": true
+  },
+  {
+   "code": "GB25",
+   "ours": "京門",
+   "qid": "Q11375743",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "京門穴",
+   "agree": true
+  },
+  {
+   "code": "GB29",
+   "ours": "居髎",
+   "qid": "Q11465616",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "居りょう穴|居髎穴",
+   "agree": true
+  },
+  {
+   "code": "GB30",
+   "ours": "環跳",
+   "qid": "Q11574137",
+   "how": "name-only",
+   "wd_en": "Jumping ring",
+   "wd_zh": "环跳|環跳|かんちょう|カンチョー|環跳穴|環跳穴",
+   "agree": true
+  },
+  {
+   "code": "GB31",
+   "ours": "風市",
+   "qid": "Q11665474",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "風市穴",
+   "agree": true
+  },
+  {
+   "code": "GB34",
+   "ours": "陽陵泉",
+   "qid": "Q11658830",
+   "how": "name-only",
+   "wd_en": "Yang hill spring",
+   "wd_zh": "ヨーリョーセン|ようりょうせん|陽陵泉|阳陵泉|陽陵泉穴",
+   "agree": true
+  },
+  {
+   "code": "LR2",
+   "ours": "行間",
+   "qid": "Q11626212",
+   "how": "code",
+   "wd_en": "Moving space",
+   "wd_zh": "こうかんけつ|コーカン|行間穴|行間穴|行間",
+   "agree": true
+  },
+  {
+   "code": "LR3",
+   "ours": "太衝",
+   "qid": "Q11444503",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "太衝穴",
+   "agree": true
+  },
+  {
+   "code": "LR8",
+   "ours": "曲泉",
+   "qid": "Q11515088",
+   "how": "code",
+   "wd_en": "Source at the bend",
+   "wd_zh": "曲泉|キョクセン|きょくせん|曲泉穴|曲泉穴",
+   "agree": true
+  },
+  {
+   "code": "LR10",
+   "ours": "足五里",
+   "qid": "Q11636741",
+   "how": "code",
+   "wd_en": "Five Li on the foot",
+   "wd_zh": "アシゴリ|あしごり|あしのごりけつ|足五里穴|足五里|足五里|足五里|足五里穴",
+   "agree": true
+  },
+  {
+   "code": "LR12",
+   "ours": "急脈",
+   "qid": "Q11491571",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "急脈穴",
+   "agree": true
+  },
+  {
+   "code": "GV1",
+   "ours": "長強",
+   "qid": "Q11652986",
+   "how": "code",
+   "wd_en": "GV1",
+   "wd_zh": "長強穴",
+   "agree": true
+  },
+  {
+   "code": "GV2",
+   "ours": "腰俞",
+   "qid": "Q11612321",
+   "how": "code",
+   "wd_en": "GV2",
+   "wd_zh": "腰兪穴",
+   "agree": true
+  },
+  {
+   "code": "GV3",
+   "ours": "腰陽關",
+   "qid": "Q11612349",
+   "how": "code",
+   "wd_en": "GV3",
+   "wd_zh": "腰陽関穴",
+   "agree": true
+  },
+  {
+   "code": "GV4",
+   "ours": "命門",
+   "qid": "Q11417107",
+   "how": "code",
+   "wd_en": "GV4",
+   "wd_zh": "命門穴",
+   "agree": true
+  },
+  {
+   "code": "GV5",
+   "ours": "懸樞",
+   "qid": "Q11495316",
+   "how": "code",
+   "wd_en": "GV5",
+   "wd_zh": "懸枢穴",
+   "agree": true
+  },
+  {
+   "code": "GV6",
+   "ours": "脊中",
+   "qid": "Q11612195",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "脊中穴",
+   "agree": true
+  },
+  {
+   "code": "GV7",
+   "ours": "中樞",
+   "qid": "Q11366201",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "中枢穴",
+   "agree": true
+  },
+  {
+   "code": "GV8",
+   "ours": "筋縮",
+   "qid": "Q11602752",
+   "how": "code",
+   "wd_en": "GV-8",
+   "wd_zh": "筋縮穴",
+   "agree": true
+  },
+  {
+   "code": "GV9",
+   "ours": "至陽",
+   "qid": "Q11613192",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "至陽穴",
+   "agree": true
+  },
+  {
+   "code": "GV10",
+   "ours": "靈台",
+   "qid": "Q11660697",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "霊台穴",
+   "agree": true
+  },
+  {
+   "code": "GV11",
+   "ours": "神道",
+   "qid": "Q11590931",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "神道穴",
+   "agree": true
+  },
+  {
+   "code": "GV12",
+   "ours": "身柱",
+   "qid": "Q11637233",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "身柱穴",
+   "agree": true
+  },
+  {
+   "code": "GV13",
+   "ours": "陶道",
+   "qid": "Q11658476",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "陶道穴",
+   "agree": true
+  },
+  {
+   "code": "GV14",
+   "ours": "大椎",
+   "qid": "Q10841079",
+   "how": "code",
+   "wd_en": "GV-14",
+   "wd_zh": "大椎穴|大椎穴",
+   "agree": true
+  },
+  {
+   "code": "GV20",
+   "ours": "百會",
+   "qid": "Q10742181",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "百会穴",
+   "agree": true
+  },
+  {
+   "code": "GV26",
+   "ours": "水溝",
+   "qid": "Q11548918",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "水溝穴",
+   "agree": true
+  },
+  {
+   "code": "GV27",
+   "ours": "兌端",
+   "qid": "Q11388607",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "兌端穴",
+   "agree": true
+  },
+  {
+   "code": "CV2",
+   "ours": "曲骨",
+   "qid": "Q11515111",
+   "how": "code",
+   "wd_en": "CV2",
+   "wd_zh": "曲骨穴",
+   "agree": true
+  },
+  {
+   "code": "CV3",
+   "ours": "中極",
+   "qid": "Q11366281",
+   "how": "code",
+   "wd_en": "CV3",
+   "wd_zh": "中極穴",
+   "agree": true
+  },
+  {
+   "code": "CV4",
+   "ours": "關元",
+   "qid": "Q11655564",
+   "how": "code",
+   "wd_en": "CV-4",
+   "wd_zh": "關元穴|関元穴",
+   "agree": true
+  },
+  {
+   "code": "CV5",
+   "ours": "石門",
+   "qid": "Q11587276",
+   "how": "code",
+   "wd_en": "CV5",
+   "wd_zh": "石門穴",
+   "agree": true
+  },
+  {
+   "code": "CV8",
+   "ours": "神闕",
+   "qid": "Q11591021",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "神闕穴",
+   "agree": true
+  },
+  {
+   "code": "CV9",
+   "ours": "水分",
+   "qid": "Q11548308",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "水分穴",
+   "agree": true
+  },
+  {
+   "code": "CV10",
+   "ours": "下脘",
+   "qid": "Q18457212",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "下脘穴",
+   "agree": true
+  },
+  {
+   "code": "CV12",
+   "ours": "中脘",
+   "qid": "Q18457265",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "中脘|中脘|中脘穴",
+   "agree": true
+  },
+  {
+   "code": "CV13",
+   "ours": "上脘",
+   "qid": "Q18457210",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "上脘穴",
+   "agree": true
+  },
+  {
+   "code": "CV14",
+   "ours": "巨闕",
+   "qid": "Q17991269",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "巨闕穴",
+   "agree": true
+  },
+  {
+   "code": "CV17",
+   "ours": "膻中",
+   "qid": "Q11271647",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "だん中穴|膻中|膻中|膻中穴",
+   "agree": true
+  },
+  {
+   "code": "CV21",
+   "ours": "璇璣",
+   "qid": "Q11270148",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "せんき穴|璇璣穴",
+   "agree": true
+  },
+  {
+   "code": "CV22",
+   "ours": "天突",
+   "qid": "Q11443330",
+   "how": "name-only",
+   "wd_en": "",
+   "wd_zh": "天突穴",
+   "agree": true
+  }
+ ]
+}
